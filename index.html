@@ -2186,6 +2186,7 @@
     let micStream = null;
     let micAudioCtx = null;
     let micSilentGain = null;
+    let micProcessor = null;
     let micRaf = null;
     let micActive = false;
     let bgmWasPlayingBeforeMic = false;
@@ -2214,6 +2215,11 @@
     function stopMicMonitor(restoreBgm = true) {
       micActive = false;
       if (micRaf) { cancelAnimationFrame(micRaf); micRaf = null; }
+      if (micProcessor) {
+        micProcessor.onaudioprocess = null;
+        try { micProcessor.disconnect(); } catch (e) {}
+        micProcessor = null;
+      }
       if (micSilentGain) {
         try { micSilentGain.disconnect(); } catch (e) {}
         micSilentGain = null;
@@ -2351,9 +2357,14 @@
       }
       try {
         micAudioCtx = new AC();
-        if (micAudioCtx.state === "suspended") {
+        if (micAudioCtx.state !== "running") {
           micAudioCtx.resume().catch(() => {});
         }
+        micAudioCtx.addEventListener("statechange", () => {
+          if (micActive && micAudioCtx && micAudioCtx.state !== "running") {
+            micAudioCtx.resume().catch(() => {});
+          }
+        });
       } catch (e) {
         stopMicMonitor(true);
         micStatusHint.textContent = "未能初始化音频，轻点蜡烛或按「轻点吹灭」即可许愿 ✨";
@@ -2361,90 +2372,144 @@
       }
 
       try {
+        // Disable all 3 voice-processing flags so iOS bypasses VoiceProcessingIO wind-noise suppression
         try {
           micStream = await navigator.mediaDevices.getUserMedia({
-            audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: true }
+            audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false }
           });
         } catch (constraintErr) {
           micStream = await navigator.mediaDevices.getUserMedia({ audio: true });
         }
 
-        if (micAudioCtx && micAudioCtx.state === "suspended") {
+        if (micAudioCtx && micAudioCtx.state !== "running") {
           await micAudioCtx.resume();
         }
 
         const source = micAudioCtx.createMediaStreamSource(micStream);
         const analyser = micAudioCtx.createAnalyser();
-        analyser.fftSize = 512;
-        analyser.smoothingTimeConstant = 0.35;
+        analyser.fftSize = 1024;
+        analyser.smoothingTimeConstant = 0.25;
 
-        // Connect through a zero-gain node to destination so iOS WebKit actively pulls mic frames
+        // Tiny non-zero gain (-100 dB) prevents iOS WebKit from optimizing out the audio graph
         micSilentGain = micAudioCtx.createGain();
-        micSilentGain.gain.value = 0;
+        micSilentGain.gain.value = 0.00001;
+
         source.connect(analyser);
-        analyser.connect(micSilentGain);
-        micSilentGain.connect(micAudioCtx.destination);
+
+        let pcmRms = 0;
+        let pcmPeak = 0;
+        micProcessor = micAudioCtx.createScriptProcessor
+          ? micAudioCtx.createScriptProcessor(2048, 1, 1)
+          : null;
+
+        if (micProcessor) {
+          micProcessor.onaudioprocess = ev => {
+            if (!micActive) return;
+            const ch = ev.inputBuffer.getChannelData(0);
+            let sumSq = 0;
+            let peak = 0;
+            for (let i = 0; i < ch.length; i++) {
+              const v = ch[i];
+              sumSq += v * v;
+              const av = v < 0 ? -v : v;
+              if (av > peak) peak = av;
+            }
+            const rms = Math.sqrt(sumSq / ch.length);
+            if (rms > pcmRms) pcmRms = rms;
+            if (peak > pcmPeak) pcmPeak = peak;
+
+            if (ev.outputBuffer && ev.outputBuffer.numberOfChannels > 0) {
+              ev.outputBuffer.getChannelData(0).fill(0);
+            }
+          };
+          analyser.connect(micProcessor);
+          micProcessor.connect(micSilentGain);
+          micSilentGain.connect(micAudioCtx.destination);
+        } else {
+          analyser.connect(micSilentGain);
+          micSilentGain.connect(micAudioCtx.destination);
+        }
 
         const timeData = new Uint8Array(analyser.fftSize);
         const freqData = new Uint8Array(analyser.frequencyBinCount);
 
         micActive = true;
         blowCharge = 0;
-        let frameCount = 0;
-        let baseRmsSum = 0;
-        let baseFreqSum = 0;
-        let baseRms = 0.01;
-        let baseFreqAvg = 10;
+        let noiseRms = 0.004;
+        let noiseLow = 8;
+        let noiseHigh = 4;
+
         breathMeterWrap.classList.add("active");
         btnMicBlow.textContent = "🎙️ 正在聆听吹气…";
-        breathLabel.textContent = "对着手机底部麦克风轻轻吹一口气…";
+        breathLabel.textContent = "对着手机底部吹气，或轻声许愿即可吹灭 ✨";
 
         const listenLoop = () => {
           if (!micActive) return;
+          if (micAudioCtx && micAudioCtx.state !== "running") {
+            micAudioCtx.resume().catch(() => {});
+          }
+
           analyser.getByteTimeDomainData(timeData);
           analyser.getByteFrequencyData(freqData);
 
           let sumSq = 0;
+          let analyserPeak = 0;
           for (let i = 0; i < timeData.length; i++) {
             const norm = (timeData[i] - 128) / 128;
             sumSq += norm * norm;
+            const an = norm < 0 ? -norm : norm;
+            if (an > analyserPeak) analyserPeak = an;
           }
-          const rms = Math.sqrt(sumSq / timeData.length);
+          const analyserRms = Math.sqrt(sumSq / timeData.length);
 
-          let freqSum = 0;
-          for (let i = 1; i <= 40; i++) freqSum += freqData[i];
-          const freqAvg = freqSum / 40;
+          const liveRms = Math.max(analyserRms, pcmRms);
+          const livePeak = Math.max(analyserPeak, pcmPeak);
+          pcmRms *= 0.85;
+          pcmPeak *= 0.85;
 
-          frameCount += 1;
-          if (frameCount <= 18) {
-            baseRmsSum += rms;
-            baseFreqSum += freqAvg;
-            baseRms = Math.min(0.06, baseRmsSum / frameCount);
-            baseFreqAvg = Math.min(80, baseFreqSum / frameCount);
-            micRaf = requestAnimationFrame(listenLoop);
-            return;
+          // Low-frequency diaphragm wind buffeting (~47–330 Hz)
+          let lowSum = 0;
+          for (let i = 1; i <= 7; i++) lowSum += freqData[i];
+          const lowWindAvg = lowSum / 7;
+
+          // High-frequency breath hiss (~2.1–6.1 kHz)
+          let highSum = 0;
+          for (let i = 45; i <= 130; i++) highSum += freqData[i];
+          const highHissAvg = highSum / 86;
+
+          // Minimum-tracking quiet noise floors (only adapt when quiet)
+          if (liveRms > 0.0002 && liveRms < 0.015) {
+            noiseRms = noiseRms * 0.96 + Math.min(liveRms, 0.012) * 0.04;
+            noiseLow = noiseLow * 0.96 + Math.min(lowWindAvg, 20) * 0.04;
+            noiseHigh = noiseHigh * 0.96 + Math.min(highHissAvg, 12) * 0.04;
           }
 
-          const rmsThreshold = Math.max(0.022, baseRms * 2.0 + 0.01);
-          const freqThreshold = Math.max(26, baseFreqAvg * 1.75 + 10);
-          const isBlowing = rms > rmsThreshold || freqAvg > freqThreshold;
+          const rmsTh = Math.max(0.010, noiseRms * 2.2 + 0.005);
+          const peakTh = Math.max(0.045, noiseRms * 6.0 + 0.02);
+          const lowTh = Math.max(24, noiseLow * 1.9 + 12);
+          const highTh = Math.max(12, noiseHigh * 2.2 + 7);
+          const isBlowing = liveRms > rmsTh || livePeak > peakTh || lowWindAvg > lowTh || highHissAvg > highTh;
 
           if (isBlowing) {
-            const rmsPower = Math.max(0, (rms - rmsThreshold) * 16);
-            const freqPower = Math.max(0, (freqAvg - freqThreshold) / 36);
-            const power = Math.min(2.0, 0.55 + Math.max(rmsPower, freqPower));
-            blowCharge = Math.min(100, blowCharge + 3.2 * power);
-            const tilt = -12 - Math.min(26, power * 13);
+            const power = Math.min(2.2, 0.65 + Math.max(
+              (liveRms - rmsTh) * 24,
+              (livePeak - peakTh) * 6,
+              (lowWindAvg - lowTh) / 45,
+              (highHissAvg - highTh) / 28
+            ));
+            blowCharge = Math.min(100, blowCharge + 3.6 * power);
+            const tilt = -12 - Math.min(26, power * 12);
             const scale = Math.max(0.62, 1 - blowCharge / 250);
             setFlameWind(tilt, scale);
             breathLabel.textContent = blowCharge > 60 ? "再吹一点点就灭啦…" : "检测到气流，继续轻轻吹…";
           } else {
-            blowCharge = Math.max(0, blowCharge - 0.85);
+            blowCharge = Math.max(0, blowCharge - 0.8);
             setFlameWind(0, 1);
-            if (blowCharge < 8) breathLabel.textContent = "对着手机底部麦克风轻轻吹一口气…";
+            if (blowCharge < 8) breathLabel.textContent = "对着手机底部吹气，或轻声许愿即可吹灭 ✨";
           }
 
-          breathFill.style.width = `${Math.round(blowCharge)}%`;
+          const displayBar = Math.max(blowCharge, Math.min(14, liveRms * 700 + highHissAvg * 0.4));
+          breathFill.style.width = `${Math.round(displayBar)}%`;
 
           if (blowCharge >= 100) {
             blownState = [true, true, true];
