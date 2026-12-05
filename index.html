@@ -2392,7 +2392,9 @@
         blowCharge = 0;
         let frameCount = 0;
         let baseRmsSum = 0;
+        let baseFreqSum = 0;
         let baseRms = 0.01;
+        let baseFreqAvg = 10;
         breathMeterWrap.classList.add("active");
         btnMicBlow.textContent = "🎙️ 正在聆听吹气…";
         breathLabel.textContent = "对着手机底部麦克风轻轻吹一口气…";
@@ -2414,17 +2416,22 @@
           const freqAvg = freqSum / 40;
 
           frameCount += 1;
-          if (frameCount <= 15) {
+          if (frameCount <= 18) {
             baseRmsSum += rms;
-            baseRms = Math.min(0.03, baseRmsSum / frameCount);
+            baseFreqSum += freqAvg;
+            baseRms = Math.min(0.06, baseRmsSum / frameCount);
+            baseFreqAvg = Math.min(80, baseFreqSum / frameCount);
+            micRaf = requestAnimationFrame(listenLoop);
+            return;
           }
 
-          const rmsThreshold = Math.max(0.018, baseRms * 1.9 + 0.008);
-          const isBlowing = rms > rmsThreshold || freqAvg > 22;
+          const rmsThreshold = Math.max(0.022, baseRms * 2.0 + 0.01);
+          const freqThreshold = Math.max(26, baseFreqAvg * 1.75 + 10);
+          const isBlowing = rms > rmsThreshold || freqAvg > freqThreshold;
 
           if (isBlowing) {
-            const rmsPower = Math.max(0, (rms - rmsThreshold) * 18);
-            const freqPower = Math.max(0, (freqAvg - 18) / 34);
+            const rmsPower = Math.max(0, (rms - rmsThreshold) * 16);
+            const freqPower = Math.max(0, (freqAvg - freqThreshold) / 36);
             const power = Math.min(2.0, 0.55 + Math.max(rmsPower, freqPower));
             blowCharge = Math.min(100, blowCharge + 3.2 * power);
             const tilt = -12 - Math.min(26, power * 13);
