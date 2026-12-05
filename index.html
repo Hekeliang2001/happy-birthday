@@ -2606,6 +2606,7 @@
     let isFortuneRevealed = false;
     let isScratching = false;
     let lastScratchPt = null;
+    let scratchMoveCount = 0;
     let bonusShown = false;
 
     const dotEls = FORTUNES.map(() => {
@@ -2722,7 +2723,7 @@
         total++;
         if (data[i] < 40) cleared++;
       }
-      if (total > 0 && cleared / total >= 0.42) revealFortune(false);
+      if (total > 0 && cleared / total >= 0.20) revealFortune(false);
     }
 
     function eraseAt(clientX, clientY) {
@@ -2735,7 +2736,7 @@
       scratchCtx.globalCompositeOperation = "destination-out";
       scratchCtx.lineCap = "round";
       scratchCtx.lineJoin = "round";
-      scratchCtx.lineWidth = 34;
+      scratchCtx.lineWidth = 52;
 
       scratchCtx.beginPath();
       if (lastScratchPt) scratchCtx.moveTo(lastScratchPt.x, lastScratchPt.y);
@@ -2753,6 +2754,7 @@
       e.preventDefault();
       isScratching = true;
       lastScratchPt = null;
+      scratchMoveCount = 0;
       if (scratchCanvas.setPointerCapture) {
         try { scratchCanvas.setPointerCapture(e.pointerId); } catch (err) {}
       }
@@ -2763,12 +2765,15 @@
     scratchCanvas.addEventListener("pointermove", e => {
       if (!isScratching || isFortuneRevealed) return;
       eraseAt(e.clientX, e.clientY);
+      scratchMoveCount += 1;
+      if (scratchMoveCount % 6 === 0) checkScratchClearRatio();
     });
 
     function endScratch() {
       if (!isScratching) return;
       isScratching = false;
       lastScratchPt = null;
+      scratchMoveCount = 0;
       checkScratchClearRatio();
     }
     scratchCanvas.addEventListener("pointerup", endScratch);
