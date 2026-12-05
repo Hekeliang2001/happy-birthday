@@ -13,9 +13,9 @@
       --paper-1: #faf4f5;
       --paper-2: #f3e6e9;
       --paper-3: #f9f2f4;
-      --card-surface: rgba(255, 253, 253, 0.94);
-      --hairline: rgba(196, 148, 158, 0.42);
-      --hairline-inner: rgba(218, 180, 188, 0.38);
+      --card-surface: rgba(255, 253, 253, 0.92);
+      --hairline: rgba(196, 148, 158, 0.44);
+      --hairline-inner: rgba(218, 180, 188, 0.42);
       --rose-primary: #b66b7d;
       --rose-deep: #9f5568;
       --rose-muted: #d6a4b0;
@@ -24,7 +24,7 @@
       --text-main: #3e2a31;
       --text-sub: #7e646d;
       --text-faint: #a78d96;
-      --shadow-editorial: 0 22px 54px rgba(132, 82, 96, 0.11);
+      --shadow-editorial: 0 24px 58px rgba(132, 82, 96, 0.12);
       --font-serif: "Songti SC", "STSong", "Noto Serif SC", Georgia, serif;
       --font-sans: "PingFang SC", -apple-system, BlinkMacSystemFont, "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
     }
@@ -44,72 +44,92 @@
       overflow-x: hidden;
     }
 
-    button, [role="button"], .candle-group {
+    button, [role="button"], .candle-flame-spot, .petal, .piano-key {
       touch-action: manipulation;
+    }
+
+    /* Watercolor Sakura Corners pinned at top */
+    .sakura-corners-bg {
+      position: fixed;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: min(100vw, 1080px);
+      height: auto;
+      pointer-events: none;
+      z-index: 1;
+      opacity: 0.86;
+      mix-blend-mode: multiply;
+      -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.95) 45%, transparent 98%);
+      mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.95) 45%, transparent 98%);
+    }
+
+    /* Fine-art cotton paper grain */
+    .cotton-grain {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 2;
+      opacity: 0.032;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
     }
 
     /* Ambient paper glows */
     .bg-orb {
       position: fixed;
       border-radius: 50%;
-      filter: blur(70px);
-      opacity: 0.45;
+      filter: blur(72px);
+      opacity: 0.42;
       pointer-events: none;
       z-index: 0;
     }
-    .bg-orb-1 {
-      width: 320px;
-      height: 320px;
-      background: #eed2da;
-      top: -100px;
-      left: -80px;
-    }
-    .bg-orb-2 {
-      width: 300px;
-      height: 300px;
-      background: #ecd7d1;
-      bottom: -90px;
-      right: -70px;
-    }
-    .bg-orb-3 {
-      width: 200px;
-      height: 200px;
-      background: #f5e6dc;
-      opacity: 0.35;
-      top: 40%;
-      right: 10%;
-    }
+    .bg-orb-1 { width: 320px; height: 320px; background: #eed2da; top: -100px; left: -80px; }
+    .bg-orb-2 { width: 300px; height: 300px; background: #ecd7d1; bottom: -90px; right: -70px; }
+    .bg-orb-3 { width: 200px; height: 200px; background: #f5e6dc; opacity: 0.32; top: 40%; right: 10%; }
 
-    /* Floating subtle Morandi petals */
+    /* Interactive Drifting Morandi Petals */
     .petal-layer {
       position: fixed;
       inset: 0;
       pointer-events: none;
       overflow: hidden;
-      z-index: 1;
+      z-index: 18;
     }
     .petal {
       position: absolute;
-      top: -24px;
-      width: 12px;
-      height: 8px;
+      top: -26px;
+      width: 14px;
+      height: 10px;
       background: radial-gradient(circle at 30% 30%, #fcf7f8, #dfb7c2);
       border-radius: 70% 30% 70% 30% / 60% 40% 60% 40%;
-      opacity: 0.55;
+      opacity: 0.62;
+      pointer-events: auto;
+      cursor: pointer;
       animation: fall linear infinite;
+      transition: opacity 0.2s ease;
+    }
+    .petal.big {
+      width: 18px;
+      height: 12px;
+      opacity: 0.72;
+    }
+    .petal::after {
+      content: "";
+      position: absolute;
+      inset: -10px;
     }
     @keyframes fall {
-      0% { transform: translate3d(0, -10px, 0) rotate(0deg); opacity: 0; }
-      14% { opacity: 0.55; }
-      86% { opacity: 0.5; }
-      100% { transform: translate3d(var(--drift, 50px), 105vh, 0) rotate(300deg); opacity: 0; }
+      0% { transform: translate3d(0, -12px, 0) rotate(0deg); opacity: 0; }
+      14% { opacity: 0.64; }
+      86% { opacity: 0.56; }
+      100% { transform: translate3d(var(--drift, 50px), 105vh, 0) rotate(310deg); opacity: 0; }
     }
 
     /* Twilight Candlelight Overlay */
     .twilight-overlay {
       position: fixed;
       inset: 0;
-      background: rgba(24, 15, 20, 0.72);
+      background: radial-gradient(circle at 50% 38%, rgba(42, 24, 33, 0.66) 0%, rgba(19, 11, 16, 0.84) 100%);
       opacity: 0;
       pointer-events: none;
       transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1);
@@ -128,7 +148,7 @@
       z-index: 55;
     }
 
-    /* Top utility bar */
+    /* ================= TOP UTILITY BAR WITH SPINNING MUSIC-BOX DISC ================= */
     .top-controls {
       position: fixed;
       top: 14px;
@@ -141,7 +161,7 @@
     .icon-pill {
       appearance: none;
       border: 1px solid var(--hairline);
-      background: rgba(255, 253, 253, 0.86);
+      background: rgba(255, 253, 253, 0.88);
       backdrop-filter: blur(10px);
       -webkit-backdrop-filter: blur(10px);
       color: var(--text-main);
@@ -149,13 +169,13 @@
       font-size: 12px;
       font-weight: 500;
       letter-spacing: 0.02em;
-      padding: 6px 11px;
+      padding: 5px 11px;
       border-radius: 999px;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
-      gap: 4px;
-      box-shadow: 0 4px 14px rgba(132, 82, 96, 0.07);
+      gap: 6px;
+      box-shadow: 0 4px 14px rgba(132, 82, 96, 0.08);
       transition: transform 0.18s ease, background 0.18s ease, border-color 0.18s ease, color 0.18s ease;
     }
     .icon-pill:hover {
@@ -163,9 +183,7 @@
       border-color: var(--rose-primary);
       transform: translateY(-1px);
     }
-    .icon-pill:active {
-      transform: scale(0.96);
-    }
+    .icon-pill:active { transform: scale(0.96); }
     .icon-pill.playing {
       border-color: var(--rose-primary);
       color: var(--rose-deep);
@@ -176,6 +194,39 @@
       padding: 6px 10px;
     }
 
+    /* Spinning Rose-Gold Vinyl / Music-Box Disc */
+    .music-disc {
+      position: relative;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: conic-gradient(from 0deg, #b66b7d, #e4c1b7, #9f5568, #d8aeb8, #b66b7d);
+      border: 1px solid rgba(255, 250, 248, 0.8);
+      box-shadow: inset 0 0 0 2px rgba(62, 42, 49, 0.18), 0 1px 3px rgba(159, 85, 104, 0.25);
+      flex-shrink: 0;
+      animation: discSpin 5.5s linear infinite;
+      animation-play-state: paused;
+    }
+    .music-disc::after {
+      content: "";
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: #fffdfd;
+      transform: translate(-50%, -50%);
+      box-shadow: 0 0 0 1px rgba(159, 85, 104, 0.4);
+    }
+    .icon-pill.playing .music-disc {
+      animation-play-state: running;
+    }
+    @keyframes discSpin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
     /* Main centered wrapper */
     .page-wrap {
       position: relative;
@@ -184,13 +235,13 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 64px 16px 40px;
+      padding: 64px 16px 44px;
     }
 
-    /* ================= STAGE 1: EDITORIAL ENVELOPE ================= */
+    /* ================= STAGE 1: EMBOSSED FOIL ENVELOPE ================= */
     .envelope-stage {
       width: 100%;
-      max-width: 390px;
+      max-width: 394px;
       text-align: center;
       transition: opacity 0.45s ease, transform 0.45s ease;
     }
@@ -205,9 +256,9 @@
       display: inline-block;
       font-family: var(--font-serif);
       font-size: 11px;
-      letter-spacing: 0.2em;
+      letter-spacing: 0.22em;
       color: var(--rose-deep);
-      background: rgba(255, 253, 253, 0.85);
+      background: rgba(255, 253, 253, 0.88);
       border: 1px solid var(--hairline);
       padding: 6px 16px;
       border-radius: 999px;
@@ -216,12 +267,12 @@
 
     .envelope-box {
       position: relative;
-      width: 296px;
-      height: 198px;
+      width: 300px;
+      height: 202px;
       margin: 0 auto 26px;
       cursor: pointer;
-      perspective: 900px;
-      transition: transform 0.25s ease;
+      perspective: 960px;
+      transition: transform 0.26s ease;
     }
     .envelope-box:hover {
       transform: translateY(-4px);
@@ -230,10 +281,18 @@
     .env-back {
       position: absolute;
       inset: 0;
-      background: linear-gradient(145deg, #ebd6dc, #dfc0c9);
-      border: 1px solid var(--hairline);
-      border-radius: 16px;
-      box-shadow: 0 22px 46px rgba(132, 82, 96, 0.15);
+      background: linear-gradient(145deg, #ecd8de, #dfc0c9);
+      border: 1px solid rgba(196, 148, 158, 0.55);
+      border-radius: 14px;
+      box-shadow: 0 24px 50px rgba(132, 82, 96, 0.16), 0 2px 8px rgba(62, 42, 49, 0.06);
+    }
+    .env-back::after {
+      content: "";
+      position: absolute;
+      inset: 7px;
+      border: 1px solid rgba(255, 250, 248, 0.42);
+      border-radius: 10px;
+      pointer-events: none;
     }
 
     .env-letter-peek {
@@ -241,13 +300,13 @@
       left: 18px;
       right: 18px;
       top: 16px;
-      height: 150px;
-      background: #fffdfb;
+      height: 152px;
+      background: linear-gradient(180deg, #fffefd 0%, #fcf7f8 100%);
       border-radius: 10px;
-      border: 1px solid var(--hairline-inner);
+      border: 1px solid var(--hairline);
       padding: 22px 14px;
-      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
-      box-shadow: 0 4px 12px rgba(62, 42, 49, 0.05);
+      transition: transform 0.62s cubic-bezier(0.22, 1, 0.36, 1);
+      box-shadow: 0 6px 16px rgba(62, 42, 49, 0.06);
     }
     .env-letter-peek span {
       display: block;
@@ -255,7 +314,7 @@
       font-size: 13px;
       color: var(--rose-deep);
       font-weight: 600;
-      letter-spacing: 0.16em;
+      letter-spacing: 0.18em;
     }
     .env-letter-peek small {
       display: block;
@@ -269,21 +328,33 @@
     .env-front-bottom {
       position: absolute;
       inset: 0;
-      border-radius: 16px;
+      border-radius: 14px;
       pointer-events: none;
     }
     .env-front-left {
-      background: linear-gradient(135deg, #f5eaed 0%, #e8d0d7 100%);
+      background: linear-gradient(135deg, #f7edf0 0%, #ead3da 100%);
       clip-path: polygon(0 0, 52% 54%, 0 100%);
+      filter: drop-shadow(2px 0 3px rgba(132, 82, 96, 0.08));
     }
     .env-front-right {
-      background: linear-gradient(225deg, #f5eaed 0%, #e8d0d7 100%);
+      background: linear-gradient(225deg, #f7edf0 0%, #ead3da 100%);
       clip-path: polygon(100% 0, 48% 54%, 100% 100%);
+      filter: drop-shadow(-2px 0 3px rgba(132, 82, 96, 0.08));
     }
     .env-front-bottom {
-      background: linear-gradient(180deg, #eedbe1 0%, #e3c6cf 100%);
+      background: linear-gradient(180deg, #efdde2 0%, #e4c7d0 100%);
       clip-path: polygon(0 100%, 50% 48%, 100% 100%);
-      border-bottom: 1px solid rgba(196, 148, 158, 0.35);
+      filter: drop-shadow(0 -2px 4px rgba(132, 82, 96, 0.08));
+    }
+
+    /* Metallic champagne rose-gold foil crease trim SVG */
+    .env-foil-lines {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 2;
     }
 
     .env-flap {
@@ -291,66 +362,104 @@
       top: 0;
       left: 0;
       right: 0;
-      height: 112px;
-      background: linear-gradient(180deg, #f9f1f3 0%, #ead3da 100%);
+      height: 114px;
+      background: linear-gradient(180deg, #fbf4f6 0%, #ebd4dc 100%);
       clip-path: polygon(0 0, 100% 0, 50% 96%);
-      border-top-left-radius: 16px;
-      border-top-right-radius: 16px;
+      border-top-left-radius: 14px;
+      border-top-right-radius: 14px;
       transform-origin: top center;
-      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: transform 0.56s cubic-bezier(0.22, 1, 0.36, 1);
       z-index: 3;
-      filter: drop-shadow(0 4px 5px rgba(132, 82, 96, 0.12));
+      filter: drop-shadow(0 5px 7px rgba(132, 82, 96, 0.14));
+    }
+    .env-flap::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, transparent 48%, rgba(212, 165, 146, 0.48) 50%, transparent 52%);
+      pointer-events: none;
     }
 
+    /* Embossed Specular Wax Seal */
     .wax-seal {
       position: absolute;
       left: 50%;
-      top: 92px;
+      top: 94px;
       transform: translate(-50%, -50%);
-      width: 54px;
-      height: 54px;
+      width: 56px;
+      height: 56px;
       border-radius: 50%;
-      background: radial-gradient(circle at 34% 30%, #e4b7ac, #b8707d 68%, #965260 100%);
-      border: 1.5px solid rgba(255, 249, 245, 0.72);
-      box-shadow: 0 6px 16px rgba(159, 85, 104, 0.28), inset 0 1px 4px rgba(255, 255, 255, 0.45);
+      background: radial-gradient(circle at 32% 28%, #ebbfb3, #bd7381 62%, #8d4856 100%);
+      border: 1.5px solid rgba(255, 249, 245, 0.78);
+      box-shadow:
+        0 8px 18px rgba(141, 72, 86, 0.32),
+        inset 0 2px 5px rgba(255, 255, 255, 0.52),
+        inset 0 -3px 6px rgba(96, 40, 52, 0.35);
       display: flex;
       align-items: center;
       justify-content: center;
       color: #fffaf8;
+      text-shadow: 0 1px 2px rgba(96, 40, 52, 0.45);
       font-family: var(--font-serif);
-      font-size: 17px;
-      letter-spacing: 0.04em;
+      font-size: 18px;
+      font-weight: 700;
       z-index: 4;
+      overflow: hidden;
       transition: transform 0.35s ease, opacity 0.35s ease;
-      animation: pulseSeal 2.4s ease-in-out infinite;
+      animation: pulseSeal 2.5s ease-in-out infinite;
+    }
+    .wax-seal::before {
+      content: "";
+      position: absolute;
+      inset: 4px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 247, 242, 0.45);
+      pointer-events: none;
+    }
+    .wax-seal::after {
+      content: "";
+      position: absolute;
+      top: -50%;
+      left: -80%;
+      width: 60%;
+      height: 200%;
+      background: linear-gradient(105deg, transparent 20%, rgba(255, 255, 255, 0.52) 50%, transparent 80%);
+      transform: rotate(20deg);
+      animation: sealSheen 3.8s ease-in-out infinite;
+      pointer-events: none;
     }
     @keyframes pulseSeal {
       0%, 100% { transform: translate(-50%, -50%) scale(1); }
       50% { transform: translate(-50%, -50%) scale(1.05); }
     }
+    @keyframes sealSheen {
+      0%, 60% { left: -90%; opacity: 0; }
+      72% { opacity: 1; }
+      92%, 100% { left: 135%; opacity: 0; }
+    }
 
     .envelope-box.opening .env-flap { transform: rotateX(175deg); }
     .envelope-box.opening .wax-seal { opacity: 0; transform: translate(-50%, -50%) scale(0.5); }
-    .envelope-box.opening .env-letter-peek { transform: translateY(-54px); }
+    .envelope-box.opening .env-letter-peek { transform: translateY(-56px); }
 
     .env-title {
       font-family: var(--font-serif);
       font-size: 24px;
       font-weight: 700;
-      letter-spacing: 0.06em;
+      letter-spacing: 0.08em;
       margin: 0 0 10px;
       color: var(--text-main);
     }
     .env-sub {
       font-size: 13px;
       color: var(--text-sub);
-      letter-spacing: 0.03em;
+      letter-spacing: 0.04em;
       margin: 0 0 24px;
     }
 
     .btn-primary {
       appearance: none;
-      border: 1px solid rgba(159, 85, 104, 0.3);
+      border: 1px solid rgba(159, 85, 104, 0.34);
       background: linear-gradient(135deg, #c77b8c 0%, #aa5f72 100%);
       color: #fffdfd;
       font-family: var(--font-sans);
@@ -390,45 +499,86 @@
     }
     .btn-secondary:active { transform: scale(0.97); }
 
-    /* ================= STAGE 2: EDITORIAL INVITATION CARD ================= */
+    /* ================= STAGE 2: EDITORIAL BOOKBINDING CARD ================= */
     .card-stage {
       display: none;
       width: 100%;
-      max-width: 468px;
-      animation: cardEnter 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      max-width: 472px;
     }
     .card-stage.show {
       display: block;
     }
+
     @keyframes cardEnter {
-      from { opacity: 0; transform: translateY(22px) scale(0.975); }
+      from { opacity: 0; transform: translateY(20px) scale(0.98); }
       to { opacity: 1; transform: translateY(0) scale(1); }
     }
+    @keyframes staggerUp {
+      from { opacity: 0; transform: translateY(16px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .card-stage.show .stagger-item {
+      opacity: 0;
+      animation: staggerUp 0.62s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .card-stage.show .stagger-1 { animation-delay: 0ms; }
+    .card-stage.show .stagger-2 { animation-delay: 120ms; }
+    .card-stage.show .stagger-3 { animation-delay: 240ms; }
+    .card-stage.show .stagger-4 { animation-delay: 360ms; }
+    .card-stage.show .stagger-5 { animation-delay: 480ms; }
 
     .main-card {
       background: var(--card-surface);
       backdrop-filter: blur(16px);
       -webkit-backdrop-filter: blur(16px);
       border: 1px solid var(--hairline);
-      border-radius: 24px;
-      padding: 36px 26px 30px;
+      border-radius: 22px;
+      padding: 32px 24px 26px;
       box-shadow: var(--shadow-editorial);
       text-align: center;
       position: relative;
     }
-    /* Rose-gold hairline inset editorial frame */
+    /* Inner inset hairline border */
     .main-card::after {
       content: "";
       position: absolute;
       inset: 10px;
       border: 1px solid var(--hairline-inner);
-      border-radius: 16px;
+      border-radius: 14px;
       pointer-events: none;
       z-index: 0;
     }
     .main-card > * {
       position: relative;
       z-index: 1;
+    }
+
+    /* 4 delicate L-shaped rose-gold corner registration marks */
+    .corner-mark {
+      position: absolute;
+      width: 14px;
+      height: 14px;
+      pointer-events: none;
+      z-index: 2 !important;
+      border-color: rgba(182, 107, 125, 0.65);
+      border-style: solid;
+      border-width: 0;
+    }
+    .corner-tl { top: 15px; left: 15px; border-top-width: 1.5px; border-left-width: 1.5px; }
+    .corner-tr { top: 15px; right: 15px; border-top-width: 1.5px; border-right-width: 1.5px; }
+    .corner-bl { bottom: 15px; left: 15px; border-bottom-width: 1.5px; border-left-width: 1.5px; }
+    .corner-br { bottom: 15px; right: 15px; border-bottom-width: 1.5px; border-right-width: 1.5px; }
+
+    .editorial-micro-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: var(--font-serif);
+      font-size: 10px;
+      letter-spacing: 0.16em;
+      color: var(--text-faint);
+      padding: 0 6px;
+      margin-bottom: 14px;
     }
 
     .ribbon-badge {
@@ -451,7 +601,7 @@
       font-size: 27px;
       font-weight: 700;
       letter-spacing: 0.08em;
-      margin: 16px 0 8px;
+      margin: 15px 0 8px;
       color: var(--text-main);
     }
 
@@ -484,28 +634,25 @@
       background: var(--champagne);
     }
 
-    /* ================= CAKE & TWILIGHT SECTION ================= */
+    /* ================= HAND-PAINTED WATERCOLOR CAKE + DYNAMIC FLAMES ================= */
     .cake-section {
       position: relative;
       margin: 0 0 20px;
       padding: 14px 16px 18px;
       border-radius: 18px;
-      background: linear-gradient(180deg, rgba(250, 242, 244, 0.8) 0%, rgba(255, 253, 253, 0.9) 100%);
+      background: linear-gradient(180deg, rgba(250, 242, 244, 0.72) 0%, rgba(255, 253, 253, 0.88) 100%);
       border: 1px solid var(--hairline-inner);
       transition: background 0.55s ease, border-color 0.55s ease, box-shadow 0.55s ease;
     }
 
-    /* Elevate above twilight overlay when candle mode is active */
     body.twilight-active .cake-section {
       z-index: 45;
-      background: radial-gradient(circle at 50% 34%, rgba(68, 42, 52, 0.96) 0%, rgba(36, 22, 29, 0.97) 75%);
-      border-color: rgba(230, 186, 168, 0.45);
-      box-shadow: 0 0 70px rgba(246, 198, 128, 0.22), 0 18px 42px rgba(0, 0, 0, 0.42);
+      background: radial-gradient(circle at 50% 34%, rgba(64, 40, 50, 0.96) 0%, rgba(32, 20, 26, 0.98) 78%);
+      border-color: rgba(230, 186, 168, 0.48);
+      box-shadow: 0 0 80px rgba(246, 198, 128, 0.25), 0 18px 42px rgba(0, 0, 0, 0.45);
     }
     body.twilight-active .cake-hint,
-    body.twilight-active .cake-top-label {
-      color: #e2ccd3;
-    }
+    body.twilight-active .cake-top-label { color: #e2ccd3; }
     body.twilight-active .twilight-pill {
       background: rgba(255, 247, 240, 0.16);
       border-color: rgba(235, 197, 168, 0.55);
@@ -516,35 +663,31 @@
       border-color: rgba(232, 188, 178, 0.48);
       color: #fff6f7;
     }
-    body.twilight-active .wish-input::placeholder {
-      color: rgba(242, 214, 220, 0.72);
-    }
+    body.twilight-active .wish-input::placeholder { color: rgba(242, 214, 220, 0.72); }
     body.twilight-active .btn-secondary {
       background: rgba(255, 250, 250, 0.14);
       border-color: rgba(232, 188, 178, 0.45);
       color: #fae3e7;
     }
-    body.twilight-active .mic-status-hint {
-      color: #ebd0d8;
-    }
+    body.twilight-active .mic-status-hint { color: #ebd0d8; }
 
     .cake-header {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 4px;
+      margin-bottom: 2px;
     }
     .cake-top-label {
       font-family: var(--font-serif);
       font-size: 11px;
-      letter-spacing: 0.14em;
+      letter-spacing: 0.16em;
       color: var(--text-faint);
       transition: color 0.4s ease;
     }
     .twilight-pill {
       appearance: none;
       border: 1px solid var(--hairline);
-      background: rgba(255, 253, 253, 0.85);
+      background: rgba(255, 253, 253, 0.88);
       color: var(--text-sub);
       font-size: 11.5px;
       padding: 3px 10px;
@@ -552,89 +695,107 @@
       cursor: pointer;
       transition: all 0.2s ease;
     }
-    .twilight-pill:hover {
-      border-color: var(--rose-primary);
-      color: var(--rose-deep);
-    }
+    .twilight-pill:hover { border-color: var(--rose-primary); color: var(--rose-deep); }
 
     .cake-stage-box {
       position: relative;
       display: flex;
       justify-content: center;
       align-items: center;
+      margin: 2px auto 6px;
     }
     .candlelight-halo {
       position: absolute;
-      top: -6px;
+      top: -10px;
       left: 50%;
       transform: translateX(-50%);
-      width: 170px;
-      height: 120px;
+      width: 210px;
+      height: 135px;
       border-radius: 50%;
-      background: radial-gradient(circle, rgba(255, 218, 148, 0.52) 0%, rgba(255, 192, 128, 0.16) 50%, transparent 75%);
+      background: radial-gradient(circle, rgba(255, 218, 148, 0.56) 0%, rgba(255, 192, 128, 0.18) 52%, transparent 76%);
       opacity: 0;
       pointer-events: none;
       transition: opacity 0.5s ease;
       animation: haloBreath 2.1s ease-in-out infinite;
     }
-    body.twilight-active .candlelight-halo.lit {
-      opacity: 1;
-    }
+    body.twilight-active .candlelight-halo.lit { opacity: 1; }
     @keyframes haloBreath {
       0%, 100% { transform: translateX(-50%) scale(1); }
-      50% { transform: translateX(-50%) scale(1.07); }
+      50% { transform: translateX(-50%) scale(1.08); }
     }
 
-    .cake-svg {
+    /* Proportional container matching watercolor-cake.png (520 x 589) */
+    .cake-visual-wrap {
       position: relative;
-      z-index: 1;
-      width: 212px;
-      height: 174px;
-      display: block;
+      width: 224px;
+      aspect-ratio: 520 / 589;
       margin: 0 auto;
       user-select: none;
     }
+    .cake-art-img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      pointer-events: none;
+      filter: drop-shadow(0 8px 16px rgba(132, 82, 96, 0.1));
+    }
 
+    /* Percentage-positioned clickable flame spots aligned to measured wick coordinates */
+    .candle-flame-spot {
+      position: absolute;
+      width: 36px;
+      height: 46px;
+      transform: translate(-50%, -88%);
+      cursor: pointer;
+      z-index: 4;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+    }
+    .flame-svg {
+      width: 30px;
+      height: 40px;
+      overflow: visible;
+      pointer-events: none;
+    }
     .flame-wrap {
-      transform-origin: center bottom;
+      transform-origin: 15px 38px;
       transform: rotate(var(--flame-tilt, 0deg)) scale(var(--flame-scale, 1));
       transition: transform 0.08s linear;
     }
     .flame {
-      transform-origin: center bottom;
+      transform-origin: 15px 38px;
       animation: flameFlicker 0.6s ease-in-out infinite;
     }
     .flame-glow {
-      animation: glowPulse 1s ease-in-out infinite;
+      animation: glowPulse 1.05s ease-in-out infinite;
     }
     @keyframes flameFlicker {
       0%, 100% { transform: scale(1) rotate(-1.8deg); }
       50% { transform: scale(0.93, 1.08) rotate(2deg); }
     }
     @keyframes glowPulse {
-      0%, 100% { opacity: 0.45; }
-      50% { opacity: 0.8; }
+      0%, 100% { opacity: 0.48; }
+      50% { opacity: 0.84; }
     }
-    .candle-group {
-      cursor: pointer;
-    }
-    .candle-group.blown .flame,
-    .candle-group.blown .flame-glow {
+    .candle-flame-spot.blown .flame,
+    .candle-flame-spot.blown .flame-glow {
       opacity: 0 !important;
       transform: scale(0.1);
       animation: none;
       transition: all 0.28s ease-out;
     }
-    .smoke {
+    .smoke-puff {
       opacity: 0;
       pointer-events: none;
     }
-    .candle-group.blown .smoke {
-      animation: smokeRise 0.9s ease-out forwards;
+    .candle-flame-spot.blown .smoke-puff {
+      animation: smokeRise 0.95s ease-out forwards;
     }
     @keyframes smokeRise {
-      0% { opacity: 0.72; transform: translateY(0) scale(0.7); }
-      100% { opacity: 0; transform: translateY(-20px) scale(1.35); }
+      0% { opacity: 0.72; transform: translateY(0) scale(0.75); }
+      100% { opacity: 0; transform: translateY(-18px) scale(1.38); }
     }
 
     /* Breath Meter */
@@ -644,16 +805,8 @@
       margin: 4px auto 10px;
       text-align: center;
     }
-    .breath-meter-wrap.active {
-      display: block;
-      animation: cardEnter 0.3s ease forwards;
-    }
-    .breath-label {
-      font-size: 11.5px;
-      color: #f8dce4;
-      margin-bottom: 5px;
-      letter-spacing: 0.04em;
-    }
+    .breath-meter-wrap.active { display: block; animation: cardEnter 0.3s ease forwards; }
+    .breath-label { font-size: 11.5px; color: #f8dce4; margin-bottom: 5px; letter-spacing: 0.04em; }
     .breath-track {
       width: 100%;
       height: 6px;
@@ -671,11 +824,7 @@
     }
 
     /* Optional Starlight Wish Input */
-    .wish-wrap {
-      position: relative;
-      margin: 4px auto 12px;
-      max-width: 320px;
-    }
+    .wish-wrap { position: relative; margin: 4px auto 12px; max-width: 320px; }
     .wish-input {
       width: 100%;
       padding: 9px 14px;
@@ -689,18 +838,9 @@
       outline: none;
       transition: border-color 0.2s ease, box-shadow 0.2s ease, opacity 0.25s ease, background 0.3s ease, color 0.3s ease;
     }
-    .wish-input::placeholder {
-      color: var(--text-faint);
-      font-size: 12px;
-    }
-    .wish-input:focus {
-      border-color: var(--rose-primary);
-      box-shadow: 0 0 0 3px rgba(182, 107, 125, 0.12);
-    }
-    .wish-input.faded {
-      opacity: 0.45;
-      pointer-events: none;
-    }
+    .wish-input::placeholder { color: var(--text-faint); font-size: 12px; }
+    .wish-input:focus { border-color: var(--rose-primary); box-shadow: 0 0 0 3px rgba(182, 107, 125, 0.12); }
+    .wish-input.faded { opacity: 0.45; pointer-events: none; }
 
     .cake-actions {
       display: flex;
@@ -710,56 +850,128 @@
       margin-top: 6px;
       flex-wrap: wrap;
     }
+    .cake-hint { margin: 10px 0 0; font-size: 12px; color: var(--text-sub); transition: color 0.35s ease; }
+    .mic-status-hint { margin: 6px 0 0; font-size: 11.5px; color: var(--rose-deep); min-height: 16px; }
 
-    .cake-hint {
-      margin: 10px 0 0;
+    /* Progressive-disclosure 0-calorie cake slice reveal card */
+    .cake-slice-card {
+      display: none;
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #fff9f7 0%, #fbf1f4 100%);
+      border: 1px solid var(--hairline);
+      text-align: left;
+      align-items: center;
+      gap: 12px;
+      animation: cardEnter 0.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .cake-slice-card.show { display: flex; }
+    .cake-slice-icon { flex-shrink: 0; width: 42px; height: 42px; }
+    .cake-slice-title {
+      font-family: var(--font-serif);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--rose-deep);
+      margin: 0 0 2px;
+    }
+    .cake-slice-desc {
       font-size: 12px;
       color: var(--text-sub);
-      transition: color 0.35s ease;
-    }
-    .mic-status-hint {
-      margin: 6px 0 0;
-      font-size: 11.5px;
-      color: var(--rose-deep);
-      min-height: 16px;
+      margin: 0;
+      line-height: 1.5;
     }
 
-    /* Floating starlight wish text */
-    .wish-starlight {
+    /* ================= RISING MORANDI SKY LANTERN ================= */
+    .wish-lantern {
       position: fixed;
       left: 50%;
-      top: 46%;
+      top: 52%;
       transform: translate(-50%, 0);
       z-index: 65;
-      pointer-events: none;
-      padding: 8px 20px;
-      border-radius: 999px;
-      background: linear-gradient(135deg, rgba(255, 250, 248, 0.96), rgba(252, 241, 232, 0.96));
-      border: 1px solid rgba(201, 156, 142, 0.58);
-      box-shadow: 0 8px 28px rgba(159, 85, 104, 0.22), 0 0 18px rgba(242, 212, 178, 0.55);
-      color: var(--rose-deep);
-      font-family: var(--font-serif);
-      font-size: 14px;
-      font-weight: 600;
-      letter-spacing: 0.04em;
-      white-space: nowrap;
-      max-width: 86vw;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      animation: wishFloatUp 2.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      cursor: pointer;
+      user-select: none;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      animation: lanternAscend 7.2s cubic-bezier(0.22, 0.85, 0.36, 1) forwards;
     }
-    @keyframes wishFloatUp {
-      0% { opacity: 0; transform: translate(-50%, 16px) scale(0.86); filter: blur(2px); }
-      18% { opacity: 1; transform: translate(-50%, -18px) scale(1.03); filter: blur(0); }
-      75% { opacity: 0.94; transform: translate(-50%, -115px) scale(1); filter: blur(0); }
-      100% { opacity: 0; transform: translate(-50%, -175px) scale(0.92); filter: blur(6px); }
+    .lantern-body {
+      position: relative;
+      min-width: 136px;
+      max-width: 240px;
+      padding: 12px 18px 14px;
+      border-radius: 26px 26px 14px 14px;
+      background: linear-gradient(180deg, rgba(246, 212, 200, 0.94) 0%, rgba(235, 179, 178, 0.95) 55%, rgba(252, 234, 198, 0.96) 100%);
+      border: 1px solid rgba(255, 248, 240, 0.82);
+      box-shadow: 0 0 28px rgba(246, 206, 152, 0.65), 0 10px 26px rgba(159, 85, 104, 0.25);
+      text-align: center;
+      color: #4f2c36;
+    }
+    .lantern-top-label {
+      display: block;
+      font-family: var(--font-serif);
+      font-size: 10px;
+      letter-spacing: 0.14em;
+      color: #8b4c5d;
+      margin-bottom: 3px;
+    }
+    .lantern-text {
+      display: block;
+      font-family: var(--font-serif);
+      font-size: 13.5px;
+      font-weight: 600;
+      line-height: 1.4;
+      word-break: break-word;
+    }
+    .lantern-flame-dot {
+      width: 10px;
+      height: 10px;
+      margin-top: -4px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #fffbe0 20%, #f5b971 80%);
+      box-shadow: 0 0 12px #f6c978;
+    }
+    @keyframes lanternAscend {
+      0% { opacity: 0; transform: translate(-50%, 24px) scale(0.84); }
+      10% { opacity: 1; transform: translate(-50%, -18px) scale(1); }
+      35% { opacity: 1; transform: translate(calc(-50% + 14px), -145px) rotate(1.5deg); }
+      68% { opacity: 0.95; transform: translate(calc(-50% - 12px), -295px) rotate(-1.5deg); }
+      100% { opacity: 0; transform: translate(-50%, -440px) scale(0.86); }
     }
 
-    /* ================= LITERARY LETTER BLOCK ================= */
+    /* 4-char Floating Blessing Micro-Word */
+    .blessing-micro {
+      position: fixed;
+      z-index: 62;
+      pointer-events: none;
+      font-family: var(--font-serif);
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      color: var(--rose-deep);
+      background: rgba(255, 252, 252, 0.9);
+      border: 1px solid rgba(196, 148, 158, 0.45);
+      padding: 3px 10px;
+      border-radius: 999px;
+      box-shadow: 0 4px 12px rgba(132, 82, 96, 0.12);
+      transform: translate(-50%, -50%);
+      white-space: nowrap;
+      animation: microFloat 1.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    @keyframes microFloat {
+      0% { opacity: 0; transform: translate(-50%, -20%) scale(0.85); }
+      20% { opacity: 1; transform: translate(-50%, -90%) scale(1); }
+      100% { opacity: 0; transform: translate(-50%, -240%) scale(0.95); }
+    }
+
+    /* ================= TRACING PAPER LETTER + COMMEMORATIVE POSTMARK STAMP ================= */
     .message-box {
       text-align: left;
-      background: rgba(255, 253, 252, 0.95);
-      border: 1px solid var(--hairline-inner);
+      background: linear-gradient(145deg, rgba(255, 253, 252, 0.84) 0%, rgba(252, 246, 247, 0.76) 100%);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 1px solid var(--hairline);
       border-radius: 16px;
       padding: 22px 20px 18px;
       margin: 0 0 20px;
@@ -767,6 +979,7 @@
       font-size: 14px;
       color: var(--text-main);
       position: relative;
+      box-shadow: 4px 6px 0 rgba(235, 214, 218, 0.45), 0 10px 24px rgba(132, 82, 96, 0.06);
     }
     .message-box::before {
       content: "“";
@@ -792,20 +1005,69 @@
       z-index: 1;
       letter-spacing: 0.02em;
     }
+
+    .letter-bottom-row {
+      margin-top: 16px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 12px;
+      min-height: 64px;
+    }
+    .stamp-zone {
+      position: relative;
+      display: flex;
+      align-items: center;
+      min-height: 64px;
+    }
+    .btn-stamp {
+      appearance: none;
+      border: 1px dashed rgba(182, 107, 125, 0.58);
+      background: rgba(251, 244, 246, 0.85);
+      color: var(--rose-deep);
+      font-family: var(--font-serif);
+      font-size: 11.5px;
+      letter-spacing: 0.06em;
+      padding: 8px 13px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .btn-stamp:hover {
+      background: #f6e7ec;
+      border-style: solid;
+    }
+    .btn-stamp.hidden {
+      display: none;
+    }
+    .postmark-seal {
+      display: none;
+      width: 90px;
+      height: 90px;
+      transform: rotate(-10deg);
+      pointer-events: none;
+      user-select: none;
+    }
+    .postmark-seal.stamped {
+      display: block;
+      animation: stampPress 0.42s cubic-bezier(0.22, 1.25, 0.36, 1) forwards;
+    }
+    @keyframes stampPress {
+      0% { opacity: 0; transform: rotate(-16deg) scale(1.65); }
+      65% { opacity: 0.95; transform: rotate(-10deg) scale(0.94); }
+      100% { opacity: 0.9; transform: rotate(-10deg) scale(1); }
+    }
     .message-sign {
-      margin-top: 14px;
       text-align: right;
       font-family: var(--font-serif);
       font-size: 13px;
       color: var(--text-sub);
       letter-spacing: 0.08em;
+      padding-bottom: 4px;
     }
 
     /* ================= SCRATCH-OFF FORTUNE CARD ================= */
-    .fortune-section {
-      margin-top: 4px;
-      text-align: left;
-    }
+    .fortune-section { margin-top: 2px; text-align: left; }
     .section-head {
       display: flex;
       align-items: center;
@@ -818,11 +1080,6 @@
       font-weight: 600;
       color: var(--text-main);
       letter-spacing: 0.04em;
-    }
-    .fortune-meta {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
     }
     .fortune-progress-pill {
       font-size: 11px;
@@ -840,15 +1097,11 @@
       border: 1px solid var(--hairline);
       background: linear-gradient(135deg, #fbf4f6 0%, #fffdfd 100%);
       overflow: hidden;
-      min-height: 112px;
+      min-height: 110px;
       display: flex;
       align-items: center;
     }
-    .fortune-content {
-      width: 100%;
-      padding: 16px 18px;
-      text-align: left;
-    }
+    .fortune-content { width: 100%; padding: 16px 18px; text-align: left; }
     .fortune-tag {
       display: inline-block;
       font-family: var(--font-serif);
@@ -862,13 +1115,7 @@
       border-radius: 999px;
       margin-bottom: 8px;
     }
-    .fortune-desc {
-      margin: 0;
-      font-size: 13.5px;
-      color: var(--text-main);
-      line-height: 1.65;
-      letter-spacing: 0.02em;
-    }
+    .fortune-desc { margin: 0; font-size: 13.5px; color: var(--text-main); line-height: 1.65; letter-spacing: 0.02em; }
 
     #scratch-canvas {
       position: absolute;
@@ -880,13 +1127,8 @@
       touch-action: none;
       transition: opacity 0.4s ease;
     }
-    #scratch-canvas:active {
-      cursor: grabbing;
-    }
-    #scratch-canvas.cleared {
-      opacity: 0;
-      pointer-events: none;
-    }
+    #scratch-canvas:active { cursor: grabbing; }
+    #scratch-canvas.cleared { opacity: 0; pointer-events: none; }
 
     .fortune-bottom-bar {
       margin-top: 10px;
@@ -896,11 +1138,7 @@
       gap: 8px;
       flex-wrap: wrap;
     }
-    .fortune-dots {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
+    .fortune-dots { display: flex; align-items: center; gap: 6px; }
     .fortune-dot {
       width: 7px;
       height: 7px;
@@ -914,11 +1152,7 @@
       border-color: var(--rose-primary);
       transform: scale(1.18);
     }
-    .fortune-btns {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-    }
+    .fortune-btns { display: inline-flex; align-items: center; gap: 7px; }
     .btn-fortune-action {
       appearance: none;
       border: 1px solid var(--hairline);
@@ -934,13 +1168,8 @@
       gap: 4px;
       transition: transform 0.16s ease, background 0.16s ease, border-color 0.16s ease;
     }
-    .btn-fortune-action:hover {
-      background: #f5e8ec;
-      border-color: var(--rose-primary);
-    }
-    .btn-fortune-action:active {
-      transform: scale(0.96);
-    }
+    .btn-fortune-action:hover { background: #f5e8ec; border-color: var(--rose-primary); }
+    .btn-fortune-action:active { transform: scale(0.96); }
 
     .fortune-bonus {
       display: none;
@@ -957,22 +1186,91 @@
       text-align: center;
       animation: cardEnter 0.45s ease forwards;
     }
-    .fortune-bonus.show {
+    .fortune-bonus.show { display: block; }
+
+    /* ================= COLLAPSIBLE MINI 8-KEY CRYSTAL MUSIC-BOX KEYBOARD ================= */
+    .piano-drawer {
+      margin-top: 18px;
+      padding-top: 14px;
+      border-top: 1px dashed var(--hairline);
+      text-align: center;
+    }
+    .btn-piano-toggle {
+      appearance: none;
+      border: 1px solid var(--hairline-inner);
+      background: rgba(251, 244, 246, 0.72);
+      color: var(--text-sub);
+      font-family: var(--font-sans);
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.03em;
+      padding: 6px 15px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+    .btn-piano-toggle:hover {
+      border-color: var(--rose-primary);
+      color: var(--rose-deep);
+      background: #fbf4f6;
+    }
+    .piano-panel {
+      display: none;
+      margin-top: 12px;
+      padding: 12px 10px 10px;
+      border-radius: 16px;
+      background: linear-gradient(180deg, #fbf4f6 0%, #fffdfd 100%);
+      border: 1px solid var(--hairline-inner);
+      animation: cardEnter 0.3s ease forwards;
+    }
+    .piano-panel.open {
       display: block;
     }
-
-    /* Footer Sign-off */
-    .footer-action {
-      margin-top: 22px;
-      padding-top: 18px;
-      border-top: 1px dashed var(--hairline);
+    .piano-keys {
+      display: grid;
+      grid-template-columns: repeat(8, 1fr);
+      gap: 5px;
+      margin-bottom: 9px;
     }
-    .accept-reply {
-      margin: 10px 0 0;
-      font-size: 12.5px;
-      font-weight: 500;
+    .piano-key {
+      appearance: none;
+      position: relative;
+      height: 66px;
+      border: 1px solid var(--hairline);
+      border-radius: 10px;
+      background: linear-gradient(180deg, #fffdfd 0%, #f5e9ed 100%);
       color: var(--rose-deep);
-      min-height: 20px;
+      font-family: var(--font-serif);
+      font-size: 13px;
+      font-weight: 600;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      padding-bottom: 8px;
+      cursor: pointer;
+      box-shadow: 0 3px 0 rgba(196, 148, 158, 0.35);
+      transition: transform 0.08s ease, box-shadow 0.08s ease, background 0.12s ease;
+    }
+    .piano-key small {
+      font-family: var(--font-sans);
+      font-size: 9.5px;
+      font-weight: 400;
+      color: var(--text-faint);
+      margin-top: 1px;
+    }
+    .piano-key:active,
+    .piano-key.pressed {
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 rgba(196, 148, 158, 0.35);
+      background: linear-gradient(180deg, #f7e6eb 0%, #ecd4dc 100%);
+    }
+    .piano-guide {
+      font-size: 11px;
+      color: var(--text-sub);
+      letter-spacing: 0.03em;
+      line-height: 1.5;
+      margin: 0;
     }
 
     /* Souvenir Card Save Modal */
@@ -988,14 +1286,8 @@
       justify-content: center;
       padding: 20px 16px;
     }
-    .save-modal.open {
-      display: flex;
-      animation: fadeOverlay 0.22s ease forwards;
-    }
-    @keyframes fadeOverlay {
-      from { opacity: 0; }
-      to { opacity: 1; }
-    }
+    .save-modal.open { display: flex; animation: fadeOverlay 0.22s ease forwards; }
+    @keyframes fadeOverlay { from { opacity: 0; } to { opacity: 1; } }
     .save-modal-sheet {
       width: 100%;
       max-width: 342px;
@@ -1016,34 +1308,20 @@
       -webkit-touch-callout: default;
       user-select: auto;
     }
-    .save-modal-tip {
-      margin: 12px 0 12px;
-      font-size: 12.5px;
-      font-weight: 500;
-      color: var(--rose-deep);
-    }
-    .save-modal-actions {
-      display: flex;
-      justify-content: center;
-      gap: 10px;
-    }
+    .save-modal-tip { margin: 12px 0 12px; font-size: 12.5px; font-weight: 500; color: var(--rose-deep); }
+    .save-modal-actions { display: flex; justify-content: center; gap: 10px; }
 
     @media (max-width: 400px) {
-      .main-card {
-        padding: 30px 18px 24px;
-        border-radius: 20px;
-      }
-      .hero-title {
-        font-size: 24px;
-      }
-      .envelope-box {
-        width: 266px;
-        height: 180px;
-      }
+      .main-card { padding: 28px 17px 22px; border-radius: 20px; }
+      .hero-title { font-size: 24px; }
+      .envelope-box { width: 268px; height: 182px; }
+      .cake-visual-wrap { width: 206px; }
     }
   </style>
 </head>
 <body>
+  <img class="sakura-corners-bg" src="./assets/sakura-corners.jpg" alt="" aria-hidden="true" />
+  <div class="cotton-grain" aria-hidden="true"></div>
   <div class="bg-orb bg-orb-1"></div>
   <div class="bg-orb bg-orb-2"></div>
   <div class="bg-orb bg-orb-3"></div>
@@ -1051,10 +1329,10 @@
   <div class="twilight-overlay" id="twilight-overlay"></div>
   <canvas id="fx-canvas"></canvas>
 
-  <!-- Top Controls -->
+  <!-- Top Controls with Spinning Rose-Gold Disc -->
   <div class="top-controls">
     <button id="btn-music" class="icon-pill" type="button" aria-label="播放八音盒音乐">
-      <span id="music-icon">🎵</span>
+      <span class="music-disc" aria-hidden="true"></span>
       <span id="music-label">八音盒</span>
     </button>
     <button id="btn-track" class="icon-pill icon-pill-track" type="button" aria-label="切换八音盒曲目">
@@ -1067,7 +1345,7 @@
   </div>
 
   <main class="page-wrap">
-    <!-- Stage 1: Editorial Envelope -->
+    <!-- Stage 1: Embossed Foil Editorial Envelope -->
     <section id="envelope-stage" class="envelope-stage">
       <div class="env-eyebrow">BIRTHDAY INVITATION · FOR YOU</div>
 
@@ -1080,6 +1358,18 @@
         <div class="env-front-left"></div>
         <div class="env-front-right"></div>
         <div class="env-front-bottom"></div>
+        <!-- Metallic champagne rose-gold foil crease trim -->
+        <svg class="env-foil-lines" viewBox="0 0 300 202" preserveAspectRatio="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="foilTrim" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#e9c8bc" stop-opacity="0.7" />
+              <stop offset="50%" stop-color="#fff8f4" stop-opacity="0.85" />
+              <stop offset="100%" stop-color="#c99c8e" stop-opacity="0.7" />
+            </linearGradient>
+          </defs>
+          <path d="M2 200 L150 97 L298 200" fill="none" stroke="url(#foilTrim)" stroke-width="1.2" />
+          <path d="M2 2 L150 109 L298 2" fill="none" stroke="url(#foilTrim)" stroke-width="1.2" />
+        </svg>
         <div class="env-flap"></div>
         <div class="wax-seal">仪</div>
       </div>
@@ -1089,16 +1379,27 @@
       <button id="btn-open" class="btn-primary" type="button">拆开祝福</button>
     </section>
 
-    <!-- Stage 2: Main Editorial Card -->
+    <!-- Stage 2: Main Editorial Bookbinding Card -->
     <section id="card-stage" class="card-stage">
       <article class="main-card">
-        <div class="ribbon-badge">HAPPY BIRTHDAY</div>
-        <h1 id="hero-title" class="hero-title">苏培仪，生日快乐</h1>
-        <p id="hero-subtitle" class="hero-subtitle">愿你新的一岁，松弛明亮，顺遂常安</p>
-        <div class="editorial-divider"><span></span></div>
+        <span class="corner-mark corner-tl" aria-hidden="true"></span>
+        <span class="corner-mark corner-tr" aria-hidden="true"></span>
+        <span class="corner-mark corner-bl" aria-hidden="true"></span>
+        <span class="corner-mark corner-br" aria-hidden="true"></span>
 
-        <!-- Cake + Candlelight Twilight + Mic Blow-out + Starlight Wish -->
-        <div class="cake-section" id="cake-section">
+        <div class="stagger-item stagger-1">
+          <div class="editorial-micro-meta">
+            <span>SPECIAL EDITION · 2026</span>
+            <span>FOR SU PEIYI</span>
+          </div>
+          <div class="ribbon-badge">HAPPY BIRTHDAY</div>
+          <h1 id="hero-title" class="hero-title">苏培仪，生日快乐</h1>
+          <p id="hero-subtitle" class="hero-subtitle">愿你新的一岁，松弛明亮，顺遂常安</p>
+          <div class="editorial-divider"><span></span></div>
+        </div>
+
+        <!-- Hand-Painted Watercolor Cake + Dynamic Flames + Mic + Wish Lantern + 0-Cal Slice -->
+        <div class="cake-section stagger-item stagger-2" id="cake-section">
           <div class="cake-header">
             <span class="cake-top-label">MAKE A WISH</span>
             <button id="btn-twilight" class="twilight-pill" type="button">🌙 烛光</button>
@@ -1106,101 +1407,51 @@
 
           <div class="cake-stage-box">
             <div class="candlelight-halo lit" id="candlelight-halo"></div>
-            <svg class="cake-svg" viewBox="0 0 240 195" aria-label="莫兰迪粉草莓生日蛋糕">
-              <defs>
-                <linearGradient id="cakeBottom" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stop-color="#e3b6c1" />
-                  <stop offset="100%" stop-color="#cf92a1" />
-                </linearGradient>
-                <linearGradient id="cakeTop" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stop-color="#f0d5dc" />
-                  <stop offset="100%" stop-color="#e3b6c1" />
-                </linearGradient>
-                <radialGradient id="flameGlowGrad" cx="50%" cy="50%" r="50%">
-                  <stop offset="0%" stop-color="#fde6a8" stop-opacity="0.92" />
-                  <stop offset="100%" stop-color="#fde6a8" stop-opacity="0" />
-                </radialGradient>
-              </defs>
+            <div class="cake-visual-wrap">
+              <img class="cake-art-img" src="./assets/watercolor-cake.png" alt="手绘水彩草莓生日蛋糕" />
 
-              <!-- Porcelain Plate -->
-              <ellipse cx="120" cy="172" rx="90" ry="12" fill="#efe2e6" />
-              <ellipse cx="120" cy="170" rx="78" ry="8.5" fill="#fffdfd" stroke="#dfccd1" stroke-width="0.9" />
+              <!-- 3 Flames precisely anchored to measured wick tips -->
+              <div class="candle-flame-spot" data-candle="0" style="left:39.81%; top:12.73%;" role="button" tabindex="0" aria-label="吹灭第一根蜡烛">
+                <svg class="flame-svg" viewBox="0 0 30 40">
+                  <defs>
+                    <radialGradient id="fg0" cx="50%" cy="60%" r="50%">
+                      <stop offset="0%" stop-color="#fde6a8" stop-opacity="0.92" />
+                      <stop offset="100%" stop-color="#fde6a8" stop-opacity="0" />
+                    </radialGradient>
+                  </defs>
+                  <circle class="flame-glow" cx="15" cy="26" r="14" fill="url(#fg0)" />
+                  <g class="flame-wrap">
+                    <path class="flame" d="M15 11 C21 20 20 34 15 36.5 C10 34 9 20 15 11 Z" fill="#e89b65" />
+                    <path class="flame" d="M15 18 C18 24 17.5 33 15 35 C12.5 33 12 24 15 18 Z" fill="#fdf1b8" />
+                  </g>
+                  <circle class="smoke-puff" cx="15" cy="30" r="4.2" fill="#d8c8ce" />
+                </svg>
+              </div>
 
-              <!-- Bottom tier -->
-              <rect x="48" y="114" width="144" height="52" rx="14" fill="url(#cakeBottom)" />
-              <path d="M48 124 Q60 136 72 124 Q84 138 96 124 Q108 136 120 124 Q132 138 144 124 Q156 136 168 124 Q180 137 192 124 L192 118 Q192 112 184 112 L56 112 Q48 112 48 118 Z" fill="#fffcfb" />
+              <div class="candle-flame-spot" data-candle="1" style="left:49.90%; top:11.88%;" role="button" tabindex="0" aria-label="吹灭第二根蜡烛">
+                <svg class="flame-svg" viewBox="0 0 30 40">
+                  <circle class="flame-glow" cx="15" cy="26" r="15" fill="url(#fg0)" />
+                  <g class="flame-wrap">
+                    <path class="flame" d="M15 10 C21.5 19.5 20.5 34 15 36.5 C9.5 34 8.5 19.5 15 10 Z" fill="#e89b65" />
+                    <path class="flame" d="M15 17.5 C18.2 24 17.7 33 15 35 C12.3 33 11.8 24 15 17.5 Z" fill="#fdf1b8" />
+                  </g>
+                  <circle class="smoke-puff" cx="15" cy="30" r="4.2" fill="#d8c8ce" />
+                </svg>
+              </div>
 
-              <!-- Rose-gold pearls -->
-              <circle cx="72" cy="148" r="2.8" fill="#fdf6f3" opacity="0.9" />
-              <circle cx="96" cy="151" r="2.8" fill="#e6c4b8" opacity="0.95" />
-              <circle cx="120" cy="148" r="2.8" fill="#fdf6f3" opacity="0.9" />
-              <circle cx="144" cy="151" r="2.8" fill="#e6c4b8" opacity="0.95" />
-              <circle cx="168" cy="148" r="2.8" fill="#fdf6f3" opacity="0.9" />
-
-              <!-- Top tier -->
-              <rect x="70" y="76" width="100" height="40" rx="12" fill="url(#cakeTop)" />
-              <path d="M70 85 Q82 95 95 85 Q107 97 120 85 Q133 95 145 85 Q157 95 170 85 L170 80 Q170 74 162 74 L78 74 Q70 74 70 80 Z" fill="#fffdfd" />
-
-              <!-- Muted editorial berries on top rim -->
-              <g transform="translate(82, 69)">
-                <path d="M0 4 C0 -3 12 -3 12 4 C12 9 8 12 6 12 C4 12 0 9 0 4 Z" fill="#c96879" />
-                <path d="M3 1 L6 -2 L9 1" fill="none" stroke="#85a68c" stroke-width="1.6" stroke-linecap="round" />
-              </g>
-              <g transform="translate(146, 69)">
-                <path d="M0 4 C0 -3 12 -3 12 4 C12 9 8 12 6 12 C4 12 0 9 0 4 Z" fill="#c96879" />
-                <path d="M3 1 L6 -2 L9 1" fill="none" stroke="#85a68c" stroke-width="1.6" stroke-linecap="round" />
-              </g>
-
-              <!-- Delicate ribbon bow -->
-              <g transform="translate(120, 134)">
-                <path d="M0 0 C-7 -5.5 -13 -2.5 -11 2 C-9 5.5 -3 3.8 0 1 Z" fill="#b66b7d" />
-                <path d="M0 0 C7 -5.5 13 -2.5 11 2 C9 5.5 3 3.8 0 1 Z" fill="#b66b7d" />
-                <circle cx="0" cy="1" r="2.4" fill="#ead6ce" />
-              </g>
-
-              <!-- 3 Clickable Candles -->
-              <g class="candle-group" data-candle="0">
-                <circle class="flame-glow" cx="95" cy="30" r="15" fill="url(#flameGlowGrad)" />
-                <rect x="91.5" y="46" width="7" height="28" rx="3.5" fill="#faf2f4" stroke="#dfb9c3" stroke-width="1" />
-                <line x1="91.5" y1="54" x2="98.5" y2="51.5" stroke="#c99c8e" stroke-width="1.4" />
-                <line x1="91.5" y1="63" x2="98.5" y2="60.5" stroke="#c99c8e" stroke-width="1.4" />
-                <line x1="95" y1="41" x2="95" y2="46" stroke="#7e646d" stroke-width="1.4" />
-                <g class="flame-wrap" style="transform-origin:95px 41px;">
-                  <path class="flame" style="transform-origin:95px 41px;" d="M95 21 C100.5 29 99.5 39 95 41 C90.5 39 89.5 29 95 21 Z" fill="#e89b65" />
-                  <path class="flame" style="transform-origin:95px 40px;" d="M95 27 C97.8 32 97.3 38 95 39.5 C92.7 38 92.2 32 95 27 Z" fill="#fdf1b8" />
-                </g>
-                <circle class="smoke" cx="95" cy="36" r="4" fill="#d8c8ce" />
-              </g>
-
-              <g class="candle-group" data-candle="1">
-                <circle class="flame-glow" cx="120" cy="24" r="16" fill="url(#flameGlowGrad)" />
-                <rect x="116.5" y="40" width="7" height="34" rx="3.5" fill="#fcf8f3" stroke="#e1c3b6" stroke-width="1" />
-                <line x1="116.5" y1="50" x2="123.5" y2="47.5" stroke="#c99c8e" stroke-width="1.4" />
-                <line x1="116.5" y1="61" x2="123.5" y2="58.5" stroke="#c99c8e" stroke-width="1.4" />
-                <line x1="120" y1="35" x2="120" y2="40" stroke="#7e646d" stroke-width="1.4" />
-                <g class="flame-wrap" style="transform-origin:120px 35px;">
-                  <path class="flame" style="transform-origin:120px 35px;" d="M120 15 C125.5 23 124.5 33 120 35 C115.5 33 114.5 23 120 15 Z" fill="#e89b65" />
-                  <path class="flame" style="transform-origin:120px 34px;" d="M120 21 C122.8 26 122.3 32 120 33.5 C117.7 32 117.2 26 120 21 Z" fill="#fdf1b8" />
-                </g>
-                <circle class="smoke" cx="120" cy="30" r="4" fill="#d8c8ce" />
-              </g>
-
-              <g class="candle-group" data-candle="2">
-                <circle class="flame-glow" cx="145" cy="30" r="15" fill="url(#flameGlowGrad)" />
-                <rect x="141.5" y="46" width="7" height="28" rx="3.5" fill="#f7f2f5" stroke="#d5bfd0" stroke-width="1" />
-                <line x1="141.5" y1="54" x2="148.5" y2="51.5" stroke="#c99c8e" stroke-width="1.4" />
-                <line x1="141.5" y1="63" x2="148.5" y2="60.5" stroke="#c99c8e" stroke-width="1.4" />
-                <line x1="145" y1="41" x2="145" y2="46" stroke="#7e646d" stroke-width="1.4" />
-                <g class="flame-wrap" style="transform-origin:145px 41px;">
-                  <path class="flame" style="transform-origin:145px 41px;" d="M145 21 C150.5 29 149.5 39 145 41 C140.5 39 139.5 29 145 21 Z" fill="#e89b65" />
-                  <path class="flame" style="transform-origin:145px 40px;" d="M145 27 C147.8 32 147.3 38 145 39.5 C142.7 38 142.2 32 145 27 Z" fill="#fdf1b8" />
-                </g>
-                <circle class="smoke" cx="145" cy="36" r="4" fill="#d8c8ce" />
-              </g>
-            </svg>
+              <div class="candle-flame-spot" data-candle="2" style="left:60.16%; top:12.73%;" role="button" tabindex="0" aria-label="吹灭第三根蜡烛">
+                <svg class="flame-svg" viewBox="0 0 30 40">
+                  <circle class="flame-glow" cx="15" cy="26" r="14" fill="url(#fg0)" />
+                  <g class="flame-wrap">
+                    <path class="flame" d="M15 11 C21 20 20 34 15 36.5 C10 34 9 20 15 11 Z" fill="#e89b65" />
+                    <path class="flame" d="M15 18 C18 24 17.5 33 15 35 C12.5 33 12 24 15 18 Z" fill="#fdf1b8" />
+                  </g>
+                  <circle class="smoke-puff" cx="15" cy="30" r="4.2" fill="#d8c8ce" />
+                </svg>
+              </div>
+            </div>
           </div>
 
-          <!-- Real-time Microphone Breath Progress -->
           <div id="breath-meter-wrap" class="breath-meter-wrap">
             <div id="breath-label" class="breath-label">对着手机麦克风轻轻吹气…</div>
             <div class="breath-track">
@@ -1215,28 +1466,55 @@
           <div class="cake-actions">
             <button id="btn-mic-blow" class="btn-primary" type="button">🎙️ 开启吹气许愿</button>
             <button id="btn-blow" class="btn-secondary" type="button">轻点吹灭</button>
+            <button id="btn-cut-cake" class="btn-primary" type="button" style="display:none;">🍰 切一块 0 卡路里蛋糕</button>
             <button id="btn-relight" class="btn-secondary" type="button" style="display:none;">重新点亮</button>
           </div>
           <p id="cake-hint" class="cake-hint">可开启吹气模式对着手机吹灭，或直接轻点蜡烛许愿</p>
           <p id="mic-status-hint" class="mic-status-hint"></p>
+
+          <!-- Progressive-Disclosure 0-Calorie Cake Slice Easter Egg -->
+          <div id="cake-slice-card" class="cake-slice-card">
+            <svg class="cake-slice-icon" viewBox="0 0 48 48" aria-hidden="true">
+              <ellipse cx="24" cy="40" rx="19" ry="4.5" fill="#efe2e6" />
+              <path d="M10 34 L38 34 L38 22 L10 28 Z" fill="#e3b6c1" />
+              <path d="M10 28 L38 22 L28 14 Z" fill="#fffdfb" stroke="#e1c7ce" stroke-width="0.8" />
+              <path d="M10 31 Q17 33 24 30 Q31 33 38 29" fill="none" stroke="#fffcfb" stroke-width="2" />
+              <circle cx="24" cy="15" r="3.4" fill="#c96879" />
+            </svg>
+            <div>
+              <p class="cake-slice-title">🍰 叮！今日份 0 卡路里草莓蛋糕已切好</p>
+              <p class="cake-slice-desc">祝你新岁吃得尽兴、甜而不腻，天天都有好心情 ✨</p>
+            </div>
+          </div>
         </div>
 
-        <!-- Literary Editorial Letter -->
-        <div class="message-box">
+        <!-- Tracing-Paper Literary Editorial Letter + Commemorative Date Postmark -->
+        <div class="message-box stagger-item stagger-3">
           <div class="message-salutation">苏培仪，生日快乐。</div>
           <p id="greeting-body" class="message-text">
             愿你新的一岁，日子松弛明亮，有喜欢的事可奔赴，也有随时停下来看风景的自在。愿三餐合胃、好梦常安，工作与生活皆顺遂轻盈，偶尔还能撞见不期而遇的小欢喜。
           </p>
-          <div id="greeting-sign" class="message-sign">—— 何柯良</div>
+          <div class="letter-bottom-row">
+            <div class="stamp-zone">
+              <button id="btn-stamp" class="btn-stamp" type="button">轻点盖下今日生日邮戳</button>
+              <svg id="postmark-seal" class="postmark-seal" viewBox="0 0 120 120" aria-label="生日纪念邮戳">
+                <circle cx="60" cy="60" r="53" fill="none" stroke="#b66b7d" stroke-width="2.2" />
+                <circle cx="60" cy="60" r="46" fill="none" stroke="#b66b7d" stroke-width="1" stroke-dasharray="3 2.5" />
+                <path d="M18 48 L102 48 M18 72 L102 72" stroke="#c99c8e" stroke-width="1" />
+                <text x="60" y="34" text-anchor="middle" fill="#9f5568" font-size="8.5" font-weight="600" letter-spacing="1.6" font-family="Georgia, serif">HAPPY BIRTHDAY</text>
+                <text id="postmark-date" x="60" y="63" text-anchor="middle" fill="#9f5568" font-size="11.5" font-weight="700" letter-spacing="1" font-family="Georgia, serif">2026.12.05</text>
+                <text x="60" y="88" text-anchor="middle" fill="#b66b7d" font-size="8.5" font-weight="600" letter-spacing="1.2" font-family="PingFang SC, sans-serif">已签收 · SU PEIYI</text>
+              </svg>
+            </div>
+            <div id="greeting-sign" class="message-sign">—— 何柯良</div>
+          </div>
         </div>
 
         <!-- Rose-Gold Foil Scratch-Off Lucky Fortune Card -->
-        <div class="fortune-section">
+        <div class="fortune-section stagger-item stagger-4">
           <div class="section-head">
             <span class="section-label">新岁好运签</span>
-            <span class="fortune-meta">
-              <span id="fortune-progress" class="fortune-progress-pill">已解锁 0 / 6</span>
-            </span>
+            <span id="fortune-progress" class="fortune-progress-pill">已解锁 0 / 6</span>
           </div>
 
           <div id="fortune-scratch-box" class="fortune-scratch-box">
@@ -1257,10 +1535,24 @@
           <div id="fortune-bonus" class="fortune-bonus">✦ 已集齐 6/6 新岁好运签 · 今年好运全满格 ✦</div>
         </div>
 
-        <!-- Footer Sign-off -->
-        <div class="footer-action">
-          <button id="btn-accept" class="btn-secondary" type="button">收下这份生日祝福 🎀</button>
-          <p id="accept-reply" class="accept-reply"></p>
+        <!-- Collapsible Mini 8-Key Crystal Music-Box Keyboard (Collapsed by Default) -->
+        <div class="piano-drawer stagger-item stagger-5">
+          <button id="btn-piano-toggle" class="btn-piano-toggle" type="button" aria-expanded="false">
+            🎹 展开迷你八音盒 · 自己弹一首 ▾
+          </button>
+          <div id="piano-panel" class="piano-panel">
+            <div class="piano-keys" id="piano-keys">
+              <button class="piano-key" type="button" data-note="0">1<small>C5</small></button>
+              <button class="piano-key" type="button" data-note="1">2<small>D5</small></button>
+              <button class="piano-key" type="button" data-note="2">3<small>E5</small></button>
+              <button class="piano-key" type="button" data-note="3">4<small>F5</small></button>
+              <button class="piano-key" type="button" data-note="4">5<small>G5</small></button>
+              <button class="piano-key" type="button" data-note="5">6<small>A5</small></button>
+              <button class="piano-key" type="button" data-note="6">♭7<small>B♭5</small></button>
+              <button class="piano-key" type="button" data-note="7">i<small>C6</small></button>
+            </div>
+            <p class="piano-guide">《生日快乐》：1 1 2 1 4 3 · 1 1 2 1 5 4 · 1 1 i 6 4 3 2 · ♭7 ♭7 6 4 5 4</p>
+          </div>
         </div>
       </article>
     </section>
@@ -1295,28 +1587,27 @@
       { tag: "自在签", desc: "按自己的节奏慢慢走，不被喧嚣催促，岁岁欢愉且从容。" }
     ];
 
+    const BLESSING_WORDS = [
+      "平安喜乐", "自在开心", "好运 +1", "好梦常安",
+      "吃不长胖", "岁岁欢愉", "顺遂明亮", "温柔以待"
+    ];
+
+    function getTodayDotDate() {
+      const d = new Date();
+      return `${d.getFullYear()}.${String(d.getMonth() + 1).padStart(2, "0")}.${String(d.getDate()).padStart(2, "0")}`;
+    }
+
     document.title = `祝${CONFIG.friendName}生日快乐 ✨`;
     document.getElementById("hero-subtitle").textContent = CONFIG.subtitle;
     document.getElementById("greeting-body").textContent = CONFIG.message;
     document.getElementById("greeting-sign").textContent = `—— ${CONFIG.senderName}`;
+    document.getElementById("postmark-date").textContent = getTodayDotDate();
 
-    // ========= Falling Morandi Petals =========
-    const petalLayer = document.getElementById("petal-layer");
-    for (let i = 0; i < 14; i++) {
-      const p = document.createElement("span");
-      p.className = "petal";
-      p.style.left = `${Math.random() * 100}%`;
-      p.style.animationDuration = `${8 + Math.random() * 7}s`;
-      p.style.animationDelay = `${-Math.random() * 12}s`;
-      p.style.setProperty("--drift", `${(Math.random() - 0.35) * 130}px`);
-      p.style.transform = `scale(${0.68 + Math.random() * 0.65})`;
-      petalLayer.appendChild(p);
-    }
-
-    // ========= Canvas Confetti & Rose-Gold Starlight =========
+    // ========= Canvas Confetti, Starlight & Twilight Fireflies =========
     const canvas = document.getElementById("fx-canvas");
     const ctx = canvas.getContext("2d");
     let particles = [];
+    let fireflies = [];
     let rafId = null;
 
     function resizeCanvas() {
@@ -1353,9 +1644,9 @@
     function celebrate() {
       const w = window.innerWidth;
       const h = window.innerHeight;
-      burst(w * 0.5, h * 0.34, 64);
-      setTimeout(() => burst(w * 0.26, h * 0.42, 38), 180);
-      setTimeout(() => burst(w * 0.74, h * 0.42, 38), 340);
+      burst(w * 0.5, h * 0.34, 62);
+      setTimeout(() => burst(w * 0.26, h * 0.42, 36), 180);
+      setTimeout(() => burst(w * 0.74, h * 0.42, 36), 340);
     }
 
     function starlightTap(x, y, count = 11) {
@@ -1381,6 +1672,26 @@
       if (!rafId) animateFx();
     }
 
+    function spawnFirefly(randomY = false) {
+      return {
+        x: Math.random() * window.innerWidth,
+        y: randomY ? Math.random() * window.innerHeight : window.innerHeight + 12,
+        vy: -(0.28 + Math.random() * 0.48),
+        r: 1.6 + Math.random() * 2.4,
+        phase: Math.random() * Math.PI * 2,
+        swaySpeed: 0.018 + Math.random() * 0.02,
+        swayAmp: 0.35 + Math.random() * 0.55,
+        color: Math.random() > 0.35 ? "253, 226, 168" : "244, 198, 178"
+      };
+    }
+
+    function ensureFireflies() {
+      if (fireflies.length === 0) {
+        for (let i = 0; i < 20; i++) fireflies.push(spawnFirefly(true));
+      }
+      if (!rafId) animateFx();
+    }
+
     function drawFourPointStar(r) {
       ctx.beginPath();
       for (let i = 0; i < 8; i++) {
@@ -1397,6 +1708,31 @@
 
     function animateFx() {
       ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+
+      const isTwilight = document.body.classList.contains("twilight-active");
+      if (isTwilight) {
+        while (fireflies.length < 20) fireflies.push(spawnFirefly(false));
+        for (let i = fireflies.length - 1; i >= 0; i--) {
+          const f = fireflies[i];
+          f.phase += f.swaySpeed;
+          f.x += Math.sin(f.phase) * f.swayAmp;
+          f.y += f.vy;
+          const alpha = 0.25 + 0.55 * (0.5 + 0.5 * Math.sin(f.phase * 1.4));
+
+          const grad = ctx.createRadialGradient(f.x, f.y, 0, f.x, f.y, f.r * 3.8);
+          grad.addColorStop(0, `rgba(${f.color}, ${alpha})`);
+          grad.addColorStop(1, `rgba(${f.color}, 0)`);
+          ctx.fillStyle = grad;
+          ctx.beginPath();
+          ctx.arc(f.x, f.y, f.r * 3.8, 0, Math.PI * 2);
+          ctx.fill();
+
+          if (f.y < -20) fireflies[i] = spawnFirefly(false);
+        }
+      } else if (fireflies.length > 0) {
+        fireflies = [];
+      }
+
       particles = particles.filter(p => p.life > 0.02 && p.y < window.innerHeight + 30);
       for (const p of particles) {
         p.x += p.vx;
@@ -1421,11 +1757,15 @@
         }
         ctx.restore();
       }
-      if (particles.length > 0) rafId = requestAnimationFrame(animateFx);
-      else rafId = null;
+
+      if (particles.length > 0 || isTwilight) {
+        rafId = requestAnimationFrame(animateFx);
+      } else {
+        rafId = null;
+      }
     }
 
-    // ========= Upgraded Offline Crystal Music Box (2 Tracks + Reverb + Subtle SFX) =========
+    // ========= Offline Crystal Music Box (2 Tracks + 8 Piano Keys + Reverb + Subtle SFX) =========
     const SAMPLE_RATE = 22050;
 
     function encodeWavBlob(samples) {
@@ -1464,7 +1804,6 @@
       return new Blob([buf], { type: "audio/wav" });
     }
 
-    // Celesta / crystal music-box tone with warm partials
     function addCrystalTone(buf, freq, startSec, durSec, amp = 0.45) {
       const startIdx = Math.floor(startSec * SAMPLE_RATE);
       const totalIdx = Math.min(buf.length - startIdx, Math.floor((durSec + 0.95) * SAMPLE_RATE));
@@ -1488,7 +1827,6 @@
       }
     }
 
-    // Warm low-register chord pad
     function addWarmPad(buf, freq, startSec, durSec, amp = 0.14) {
       const startIdx = Math.floor(startSec * SAMPLE_RATE);
       const totalIdx = Math.min(buf.length - startIdx, Math.floor((durSec + 1.2) * SAMPLE_RATE));
@@ -1502,7 +1840,6 @@
       }
     }
 
-    // Gentle multi-tap crystal reverb tail (65ms / 115ms / 175ms)
     function applyGentleReverb(samples) {
       const out = new Float32Array(samples.length);
       const taps = [
@@ -1523,7 +1860,7 @@
     const F_NOTES = {
       C4: 261.63, D4: 293.66, E4: 329.63, F4: 349.23, G4: 392.00, A4: 440.00, Bb4: 466.16,
       C5: 523.25, D5: 587.33, E5: 659.25, F5: 698.46, G5: 783.99, A5: 880.00, Bb5: 932.33,
-      C6: 1046.50, D6: 1174.66
+      C6: 1046.50
     };
 
     function renderScoreWav(score, tailSec = 1.2) {
@@ -1534,17 +1871,13 @@
       let t = 0.1;
       for (const [note, dur, acc] of score) {
         addCrystalTone(dry, F_NOTES[note], t, dur, 0.44);
-        if (Array.isArray(acc)) {
-          acc.forEach(a => addWarmPad(dry, F_NOTES[a], t, dur * 1.35, 0.11));
-        } else if (acc) {
-          addWarmPad(dry, F_NOTES[acc], t, dur * 1.35, 0.14);
-        }
+        if (Array.isArray(acc)) acc.forEach(a => addWarmPad(dry, F_NOTES[a], t, dur * 1.35, 0.11));
+        else if (acc) addWarmPad(dry, F_NOTES[acc], t, dur * 1.35, 0.14);
         t += dur;
       }
       return URL.createObjectURL(encodeWavBlob(applyGentleReverb(dry)));
     }
 
-    // Track 1: Slow lyrical Happy Birthday (~92 BPM)
     const TRACK_1_SCORE = [
       ["C5", 0.42], ["C5", 0.22],
       ["D5", 0.65, ["F4", "A4"]], ["C5", 0.65, "C5"], ["F5", 0.65, "A4"], ["E5", 1.18, ["C4", "G4"]],
@@ -1556,7 +1889,6 @@
       ["A5", 0.65, ["F4", "C5"]], ["F5", 0.65, "A4"], ["G5", 0.65, ["C4", "E4"]], ["F5", 1.55, ["F4", "A4", "C5"]]
     ];
 
-    // Track 2: Soothing Lullaby Little Star Variation
     const TRACK_2_SCORE = [
       ["C5", 0.58, ["F4", "C5"]], ["C5", 0.58], ["G5", 0.58, ["E4", "G4"]], ["G5", 0.58],
       ["A5", 0.58, ["F4", "A4"]], ["A5", 0.58], ["G5", 1.15, ["C4", "G4"]],
@@ -1569,6 +1901,14 @@
       ["F5", 0.58, ["Bb4", "D4"]], ["F5", 0.58], ["E5", 0.58, ["C4", "G4"]], ["E5", 0.58],
       ["D5", 0.58, ["G4", "Bb4"]], ["D5", 0.58], ["C5", 1.45, ["C4", "E4", "G4"]]
     ];
+
+    // Pre-synthesize 8 crystal piano keys (C5..C6)
+    const PIANO_FREQS = [523.25, 587.33, 659.25, 698.46, 783.99, 880.00, 932.33, 1046.50];
+    const pianoKeyUrls = PIANO_FREQS.map(f => {
+      const dry = new Float32Array(Math.ceil(1.05 * SAMPLE_RATE));
+      addCrystalTone(dry, f, 0.005, 0.55, 0.6);
+      return URL.createObjectURL(encodeWavBlob(applyGentleReverb(dry)));
+    });
 
     function buildSfxUrls() {
       const make = (sec, fn) => {
@@ -1603,6 +1943,14 @@
         addCrystalTone(buf, 1174.66, 0.08, 0.28, 0.35);
       });
 
+      const stamp = make(0.32, buf => {
+        for (let i = 0; i < Math.floor(0.08 * SAMPLE_RATE); i++) {
+          const t = i / SAMPLE_RATE;
+          buf[i] += Math.sin(2 * Math.PI * (150 - 70 * (t / 0.08)) * t) * Math.exp(-t * 42) * 0.5;
+        }
+        addCrystalTone(buf, 1046.5, 0.03, 0.18, 0.32);
+      });
+
       const blow = make(0.58, buf => {
         let lp = 0;
         for (let i = 0; i < Math.floor(0.28 * SAMPLE_RATE); i++) {
@@ -1616,7 +1964,7 @@
         addCrystalTone(buf, 1318.5, 0.26, 0.28, 0.3);
       });
 
-      return { pop, open, sparkle, chime, blow };
+      return { pop, open, sparkle, chime, stamp, blow };
     }
 
     const TRACKS = [
@@ -1633,7 +1981,6 @@
     bgmAudio.setAttribute("webkit-playsinline", "");
 
     const btnMusic = document.getElementById("btn-music");
-    const musicIcon = document.getElementById("music-icon");
     const musicLabel = document.getElementById("music-label");
     const btnTrack = document.getElementById("btn-track");
     const trackLabel = document.getElementById("track-label");
@@ -1645,16 +1992,14 @@
     function syncMusicUI(playing) {
       isPlaying = playing;
       btnMusic.classList.toggle("playing", playing);
-      musicIcon.textContent = playing ? "🎶" : "🎵";
       musicLabel.textContent = playing ? "播放中" : "八音盒";
     }
 
     bgmAudio.addEventListener("play", () => syncMusicUI(true));
     bgmAudio.addEventListener("pause", () => syncMusicUI(false));
 
-    function playSfx(name, vol = 0.34) {
+    function playAudioBlob(url, vol = 0.34) {
       try {
-        const url = sfxUrls[name];
         if (!url) return;
         const a = new Audio(url);
         a.volume = vol;
@@ -1665,21 +2010,20 @@
       } catch (e) {}
     }
 
+    function playSfx(name, vol = 0.32) {
+      playAudioBlob(sfxUrls[name], vol);
+    }
+
     function startMusic(isAuto = false) {
       if (isAuto && userManuallyStopped) return;
-      if (!bgmAudio.paused) {
-        syncMusicUI(true);
-        return;
-      }
+      if (!bgmAudio.paused) { syncMusicUI(true); return; }
       if (!isAuto) userManuallyStopped = false;
       try {
         const p = bgmAudio.play();
         if (p && typeof p.then === "function") {
           p.then(() => syncMusicUI(true)).catch(() => syncMusicUI(false));
         }
-      } catch (e) {
-        syncMusicUI(false);
-      }
+      } catch (e) { syncMusicUI(false); }
     }
 
     function stopMusic(manual = true) {
@@ -1688,20 +2032,15 @@
       syncMusicUI(false);
     }
 
-    btnMusic.addEventListener("click", (e) => {
+    btnMusic.addEventListener("click", e => {
       e.stopPropagation();
-      if (isPlaying) {
-        playSfx("pop", 0.24);
-        stopMusic(true);
-      } else {
-        playSfx("pop", 0.24);
-        startMusic(false);
-      }
+      if (isPlaying) { playSfx("pop", 0.22); stopMusic(true); }
+      else { playSfx("pop", 0.22); startMusic(false); }
     });
 
-    btnTrack.addEventListener("click", (e) => {
+    btnTrack.addEventListener("click", e => {
       e.stopPropagation();
-      playSfx("chime", 0.28);
+      playSfx("chime", 0.26);
       currentTrackIdx = (currentTrackIdx + 1) % TRACKS.length;
       trackLabel.textContent = `曲目 ${currentTrackIdx + 1}/${TRACKS.length}`;
       const shouldResume = isPlaying || !userManuallyStopped;
@@ -1745,20 +2084,49 @@
 
     document.addEventListener("visibilitychange", () => {
       if (document.hidden) {
-        if (isPlaying) {
-          pausedByHide = true;
-          stopMusic(false);
-        }
+        if (isPlaying) { pausedByHide = true; stopMusic(false); }
       } else if (pausedByHide && !userManuallyStopped) {
         pausedByHide = false;
         startMusic(true);
       }
     });
 
-    document.getElementById("btn-firework").addEventListener("click", () => {
-      playSfx("sparkle", 0.36);
+    document.getElementById("btn-firework").addEventListener("click", e => {
+      e.stopPropagation();
+      playSfx("sparkle", 0.34);
       celebrate();
     });
+
+    // ========= Interactive Drifting Petals + 4-Char Blessing Micro-Words =========
+    function spawnBlessingWord(x, y) {
+      const word = BLESSING_WORDS[Math.floor(Math.random() * BLESSING_WORDS.length)];
+      const el = document.createElement("span");
+      el.className = "blessing-micro";
+      el.textContent = word;
+      const clampedX = Math.max(54, Math.min(window.innerWidth - 54, x));
+      const clampedY = Math.max(44, Math.min(window.innerHeight - 36, y));
+      el.style.left = `${clampedX}px`;
+      el.style.top = `${clampedY}px`;
+      document.body.appendChild(el);
+      setTimeout(() => { if (el.parentNode) el.parentNode.removeChild(el); }, 1500);
+    }
+
+    const petalLayer = document.getElementById("petal-layer");
+    for (let i = 0; i < 14; i++) {
+      const p = document.createElement("span");
+      p.className = i % 3 === 0 ? "petal big" : "petal";
+      p.style.left = `${Math.random() * 100}%`;
+      p.style.animationDuration = `${8 + Math.random() * 7}s`;
+      p.style.animationDelay = `${-Math.random() * 12}s`;
+      p.style.setProperty("--drift", `${(Math.random() - 0.35) * 130}px`);
+      p.addEventListener("click", e => {
+        e.stopPropagation();
+        starlightTap(e.clientX, e.clientY, 12);
+        spawnBlessingWord(e.clientX, e.clientY);
+        playSfx("chime", 0.16);
+      });
+      petalLayer.appendChild(p);
+    }
 
     // ========= Stage 1 -> Stage 2 Envelope Opening =========
     const envelopeBox = document.getElementById("envelope-box");
@@ -1769,7 +2137,7 @@
     function openEnvelope() {
       if (opened) return;
       opened = true;
-      playSfx("open", 0.4);
+      playSfx("open", 0.38);
       if (!userManuallyStopped) startMusic(true);
       envelopeBox.classList.add("opening");
       burst(window.innerWidth / 2, window.innerHeight * 0.42, 42);
@@ -1782,18 +2150,17 @@
     }
 
     envelopeBox.addEventListener("click", openEnvelope);
-    envelopeBox.addEventListener("keydown", e => {
-      if (e.key === "Enter" || e.key === " ") openEnvelope();
-    });
+    envelopeBox.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") openEnvelope(); });
     document.getElementById("btn-open").addEventListener("click", openEnvelope);
 
-    // ========= Stage 2: Twilight + Real Mic Blow-Out + Starlight Wish =========
-    const candleEls = Array.from(document.querySelectorAll(".candle-group"));
+    // ========= Stage 2: Twilight Fireflies + Mic Blow-Out + Sky Lantern + 0-Cal Cake Slice =========
+    const candleEls = Array.from(document.querySelectorAll(".candle-flame-spot"));
     const flameWraps = Array.from(document.querySelectorAll(".flame-wrap"));
     const btnTwilight = document.getElementById("btn-twilight");
     const candlelightHalo = document.getElementById("candlelight-halo");
     const btnMicBlow = document.getElementById("btn-mic-blow");
     const btnBlow = document.getElementById("btn-blow");
+    const btnCutCake = document.getElementById("btn-cut-cake");
     const btnRelight = document.getElementById("btn-relight");
     const cakeHint = document.getElementById("cake-hint");
     const micStatusHint = document.getElementById("mic-status-hint");
@@ -1801,6 +2168,7 @@
     const breathFill = document.getElementById("breath-fill");
     const breathLabel = document.getElementById("breath-label");
     const wishInput = document.getElementById("wish-input");
+    const cakeSliceCard = document.getElementById("cake-slice-card");
 
     let blownState = [false, false, false];
     let twilightManual = false;
@@ -1814,6 +2182,7 @@
     function setTwilight(on) {
       document.body.classList.toggle("twilight-active", on);
       btnTwilight.textContent = on ? "☀️ 开灯" : "🌙 烛光";
+      if (on) ensureFireflies();
     }
 
     btnTwilight.addEventListener("click", () => {
@@ -1832,14 +2201,9 @@
 
     function stopMicMonitor(restoreBgm = true) {
       micActive = false;
-      if (micRaf) {
-        cancelAnimationFrame(micRaf);
-        micRaf = null;
-      }
+      if (micRaf) { cancelAnimationFrame(micRaf); micRaf = null; }
       if (micStream) {
-        micStream.getTracks().forEach(track => {
-          try { track.stop(); } catch (e) {}
-        });
+        micStream.getTracks().forEach(track => { try { track.stop(); } catch (e) {} });
         micStream = null;
       }
       if (micAudioCtx) {
@@ -1851,33 +2215,55 @@
       blowCharge = 0;
       setFlameWind(0, 1);
 
-      if (!blownState.every(Boolean)) {
-        btnMicBlow.textContent = "🎙️ 开启吹气许愿";
-      }
+      if (!blownState.every(Boolean)) btnMicBlow.textContent = "🎙️ 开启吹气许愿";
       if (restoreBgm && bgmWasPlayingBeforeMic && !userManuallyStopped) {
         bgmWasPlayingBeforeMic = false;
         startMusic(true);
       }
     }
 
-    function launchStarlightWish(text) {
+    function launchWishLantern(text) {
       const clean = (text || "").trim();
       if (!clean) return;
-      const el = document.createElement("div");
-      el.className = "wish-starlight";
-      el.textContent = `✨ ${clean} ✨`;
-      document.body.appendChild(el);
+      const lantern = document.createElement("div");
+      lantern.className = "wish-lantern";
+      lantern.setAttribute("role", "button");
+      lantern.setAttribute("aria-label", "点击许愿灯绽放星尘");
+
+      const body = document.createElement("div");
+      body.className = "lantern-body";
+      const lbl = document.createElement("span");
+      lbl.className = "lantern-top-label";
+      lbl.textContent = "WISH LANTERN";
+      const txt = document.createElement("span");
+      txt.className = "lantern-text";
+      txt.textContent = clean;
+      body.appendChild(lbl);
+      body.appendChild(txt);
+
+      const dot = document.createElement("div");
+      dot.className = "lantern-flame-dot";
+      lantern.appendChild(body);
+      lantern.appendChild(dot);
+      document.body.appendChild(lantern);
+
+      lantern.addEventListener("click", e => {
+        e.stopPropagation();
+        playSfx("sparkle", 0.28);
+        starlightTap(e.clientX, e.clientY, 18);
+      });
 
       const cx = window.innerWidth * 0.5;
-      const cy = window.innerHeight * 0.44;
-      [0, 260, 560, 920].forEach((delay, step) => {
+      const cy = window.innerHeight * 0.46;
+      [0, 380, 820, 1400].forEach((delay, step) => {
         setTimeout(() => {
-          burst(cx + (Math.random() - 0.5) * 90, cy - step * 34, 12);
+          burst(cx + (Math.random() - 0.5) * 70, cy - step * 45, 10);
         }, delay);
       });
+
       setTimeout(() => {
-        if (el.parentNode) el.parentNode.removeChild(el);
-      }, 2800);
+        if (lantern.parentNode) lantern.parentNode.removeChild(lantern);
+      }, 7400);
     }
 
     function syncCandles() {
@@ -1888,17 +2274,19 @@
 
       if (allOut) {
         btnMicBlow.style.display = "none";
-        btnBlow.textContent = "愿望已许下 ✨";
-        btnBlow.disabled = true;
+        btnBlow.style.display = "none";
+        btnCutCake.style.display = "inline-block";
         btnRelight.style.display = "inline-block";
         wishInput.classList.add("faded");
         wishInput.blur();
       } else {
         btnMicBlow.style.display = "inline-block";
         btnMicBlow.textContent = micActive ? "🎙️ 正在聆听吹气…" : "🎙️ 开启吹气许愿";
-        btnBlow.textContent = "轻点吹灭";
+        btnBlow.style.display = "inline-block";
         btnBlow.disabled = false;
+        btnCutCake.style.display = "none";
         btnRelight.style.display = "none";
+        cakeSliceCard.classList.remove("show");
         wishInput.classList.remove("faded");
         cakeHint.textContent = remaining === 3
           ? "可开启吹气模式对着手机吹灭，或直接轻点蜡烛许愿"
@@ -1912,25 +2300,22 @@
       twilightManual = false;
       setTwilight(false);
       syncCandles();
-      playSfx("blow", 0.42);
-      setTimeout(() => playSfx("sparkle", 0.36), 170);
+      playSfx("blow", 0.4);
+      setTimeout(() => playSfx("sparkle", 0.34), 170);
       celebrate();
       if (wishText) {
-        launchStarlightWish(wishText);
-        cakeHint.textContent = "愿望已化作星光寄出啦，祝它早日实现 ✨";
+        launchWishLantern(wishText);
+        cakeHint.textContent = "心愿灯已载着你的愿望升空啦（轻点灯笼可绽放星尘 ✨）";
         wishInput.value = "";
       } else {
-        cakeHint.textContent = "吹灭啦，愿你今夜好梦、心愿成真 ✨";
+        cakeHint.textContent = "吹灭啦！顺便切一块 0 卡路里生日蛋糕吧 ✨";
       }
       micStatusHint.textContent = "";
       if (!userManuallyStopped) startMusic(true);
     }
 
     async function startMicBlowMode() {
-      if (micActive) {
-        stopMicMonitor(true);
-        return;
-      }
+      if (micActive) { stopMicMonitor(true); return; }
       micStatusHint.textContent = "";
       setTwilight(true);
 
@@ -1939,7 +2324,6 @@
         return;
       }
 
-      // Pause BGM briefly so speaker audio doesn't trigger the mic
       bgmWasPlayingBeforeMic = isPlaying;
       if (isPlaying) stopMusic(false);
 
@@ -1978,7 +2362,6 @@
           }
           const rms = Math.sqrt(sumSq / timeData.length);
 
-          // Low-frequency breath wind rumble energy (bins 1..14)
           let lowSum = 0;
           for (let i = 1; i <= 14; i++) lowSum += freqData[i];
           const lowAvg = lowSum / 14;
@@ -2014,7 +2397,7 @@
     }
 
     btnMicBlow.addEventListener("click", () => {
-      playSfx("pop", 0.24);
+      playSfx("pop", 0.22);
       startMicBlowMode();
     });
 
@@ -2022,11 +2405,13 @@
       el.addEventListener("click", () => {
         if (blownState[idx]) return;
         blownState[idx] = true;
-        if (blownState.every(Boolean)) {
-          completeAllCandles();
-        } else {
-          syncCandles();
-          playSfx("pop", 0.3);
+        if (blownState.every(Boolean)) completeAllCandles();
+        else { syncCandles(); playSfx("pop", 0.28); }
+      });
+      el.addEventListener("keydown", e => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          el.click();
         }
       });
     });
@@ -2044,11 +2429,36 @@
       }
     });
 
+    btnCutCake.addEventListener("click", () => {
+      playSfx("chime", 0.34);
+      cakeSliceCard.classList.add("show");
+      btnCutCake.textContent = "🍰 美味蛋糕已切好";
+      const rect = btnCutCake.getBoundingClientRect();
+      burst(rect.left + rect.width / 2, rect.top, 26);
+    });
+
     btnRelight.addEventListener("click", () => {
-      playSfx("pop", 0.26);
+      playSfx("pop", 0.24);
       blownState = [false, false, false];
+      btnCutCake.textContent = "🍰 切一块 0 卡路里蛋糕";
       micStatusHint.textContent = "";
       syncCandles();
+    });
+
+    // ========= Commemorative Rose-Gold Postmark Stamp inside Letter =========
+    const btnStamp = document.getElementById("btn-stamp");
+    const postmarkSeal = document.getElementById("postmark-seal");
+    let hasStamped = false;
+
+    btnStamp.addEventListener("click", () => {
+      if (hasStamped) return;
+      hasStamped = true;
+      document.getElementById("postmark-date").textContent = getTodayDotDate();
+      btnStamp.classList.add("hidden");
+      postmarkSeal.classList.add("stamped");
+      playSfx("stamp", 0.34);
+      const rect = postmarkSeal.getBoundingClientRect();
+      starlightTap(rect.left + rect.width / 2, rect.top + rect.height / 2, 16);
     });
 
     // ========= Rose-Gold Foil Scratch-Off Lucky Fortune Card =========
@@ -2098,7 +2508,6 @@
       scratchCtx.fillStyle = grad;
       scratchCtx.fillRect(0, 0, w, h);
 
-      // Brushed diagonal metallic shimmer lines
       scratchCtx.save();
       scratchCtx.strokeStyle = "rgba(255, 252, 250, 0.28)";
       scratchCtx.lineWidth = 1;
@@ -2110,12 +2519,10 @@
       }
       scratchCtx.restore();
 
-      // Inner hairline foil border
       scratchCtx.strokeStyle = "rgba(182, 107, 125, 0.25)";
       scratchCtx.lineWidth = 1.5;
       scratchCtx.strokeRect(6, 6, Math.max(0, w - 12), Math.max(0, h - 12));
 
-      // Editorial prompt text
       scratchCtx.fillStyle = "#6e4652";
       scratchCtx.font = '600 13.5px "Songti SC", "STSong", "PingFang SC", Georgia, serif';
       scratchCtx.textAlign = "center";
@@ -2132,9 +2539,7 @@
       const targetW = Math.round(rect.width * dpr);
       const targetH = Math.round(rect.height * dpr);
 
-      if (!forceReset && scratchCanvas.width === targetW && scratchCanvas.height === targetH) {
-        return;
-      }
+      if (!forceReset && scratchCanvas.width === targetW && scratchCanvas.height === targetH) return;
 
       scratchCanvas.width = targetW;
       scratchCanvas.height = targetH;
@@ -2150,9 +2555,7 @@
 
     if (typeof ResizeObserver !== "undefined") {
       const ro = new ResizeObserver(() => {
-        if (cardStage.classList.contains("show") && !isFortuneRevealed) {
-          initScratchSurface(false);
-        }
+        if (cardStage.classList.contains("show") && !isFortuneRevealed) initScratchSurface(false);
       });
       ro.observe(fortuneScratchBox);
     }
@@ -2167,7 +2570,7 @@
       btnFortuneAction.textContent = "再抽一张 ↻";
 
       if (!silent) {
-        playSfx("chime", 0.34);
+        playSfx("chime", 0.3);
         const rect = fortuneScratchBox.getBoundingClientRect();
         burst(rect.left + rect.width / 2, rect.top + rect.height / 2, 22);
       }
@@ -2175,10 +2578,7 @@
       if (unlockedSet.size === FORTUNES.length && !bonusShown) {
         bonusShown = true;
         fortuneBonus.classList.add("show");
-        setTimeout(() => {
-          playSfx("open", 0.38);
-          celebrate();
-        }, 220);
+        setTimeout(() => { playSfx("open", 0.34); celebrate(); }, 220);
       }
     }
 
@@ -2189,14 +2589,11 @@
       const data = scratchCtx.getImageData(0, 0, w, h).data;
       let cleared = 0;
       let total = 0;
-      // Sample every 16th pixel for fast performance
       for (let i = 3; i < data.length; i += 64) {
         total++;
         if (data[i] < 40) cleared++;
       }
-      if (total > 0 && cleared / total >= 0.42) {
-        revealFortune(false);
-      }
+      if (total > 0 && cleared / total >= 0.42) revealFortune(false);
     }
 
     function eraseAt(clientX, clientY) {
@@ -2212,20 +2609,14 @@
       scratchCtx.lineWidth = 34;
 
       scratchCtx.beginPath();
-      if (lastScratchPt) {
-        scratchCtx.moveTo(lastScratchPt.x, lastScratchPt.y);
-      } else {
-        scratchCtx.moveTo(x - 0.1, y);
-      }
+      if (lastScratchPt) scratchCtx.moveTo(lastScratchPt.x, lastScratchPt.y);
+      else scratchCtx.moveTo(x - 0.1, y);
       scratchCtx.lineTo(x, y);
       scratchCtx.stroke();
       scratchCtx.restore();
 
       lastScratchPt = { x, y };
-
-      if (Math.random() < 0.35) {
-        starlightTap(clientX, clientY, 4);
-      }
+      if (Math.random() < 0.35) starlightTap(clientX, clientY, 4);
     }
 
     scratchCanvas.addEventListener("pointerdown", e => {
@@ -2237,7 +2628,7 @@
         try { scratchCanvas.setPointerCapture(e.pointerId); } catch (err) {}
       }
       eraseAt(e.clientX, e.clientY);
-      playSfx("pop", 0.16);
+      playSfx("pop", 0.15);
     });
 
     scratchCanvas.addEventListener("pointermove", e => {
@@ -2266,7 +2657,7 @@
         const others = FORTUNES.map((_, i) => i).filter(i => i !== fortuneIdx);
         nextIdx = others[Math.floor(Math.random() * others.length)];
       }
-      playSfx("pop", 0.25);
+      playSfx("pop", 0.22);
       setCurrentFortuneText(nextIdx);
       isFortuneRevealed = false;
       initScratchSurface(true);
@@ -2277,14 +2668,31 @@
       else drawNextScratchFortune();
     });
 
-    // ========= Accept Wish Button =========
-    const btnAccept = document.getElementById("btn-accept");
-    const acceptReply = document.getElementById("accept-reply");
-    btnAccept.addEventListener("click", () => {
-      playSfx("open", 0.38);
-      btnAccept.textContent = "祝福已签收 💖";
-      acceptReply.textContent = "签收成功，愿你今岁欢愉自在，万事顺心 ✨";
-      celebrate();
+    // ========= Collapsible Mini 8-Key Crystal Music-Box Keyboard =========
+    const btnPianoToggle = document.getElementById("btn-piano-toggle");
+    const pianoPanel = document.getElementById("piano-panel");
+    const pianoKeys = Array.from(document.querySelectorAll(".piano-key"));
+
+    btnPianoToggle.addEventListener("click", () => {
+      const open = pianoPanel.classList.toggle("open");
+      btnPianoToggle.setAttribute("aria-expanded", open ? "true" : "false");
+      btnPianoToggle.textContent = open
+        ? "🎹 收起迷你八音盒 ▴"
+        : "🎹 展开迷你八音盒 · 自己弹一首 ▾";
+      playSfx("pop", 0.18);
+    });
+
+    pianoKeys.forEach(keyEl => {
+      const triggerNote = () => {
+        const idx = Number(keyEl.dataset.note);
+        if (isPlaying) stopMusic(false); // keep BGM from clashing with manual play
+        playAudioBlob(pianoKeyUrls[idx], 0.56);
+        keyEl.classList.add("pressed");
+        const rect = keyEl.getBoundingClientRect();
+        starlightTap(rect.left + rect.width / 2, rect.top + 8, 5);
+        setTimeout(() => keyEl.classList.remove("pressed"), 140);
+      };
+      keyEl.addEventListener("click", triggerNote);
     });
 
     // ========= Editorial Souvenir Fortune Card Generator (Save Image) =========
@@ -2349,7 +2757,6 @@
       drawOrb(120, 120, 220, "rgba(232, 198, 208, 0.55)");
       drawOrb(640, 840, 230, "rgba(234, 214, 206, 0.5)");
 
-      // Outer card surface
       c.save();
       c.shadowColor = "rgba(132, 82, 96, 0.13)";
       c.shadowBlur = 34;
@@ -2359,7 +2766,6 @@
       c.fill();
       c.restore();
 
-      // Double rose-gold hairline frame
       roundRectPath(c, 54, 64, W - 108, H - 128, 30);
       c.strokeStyle = "rgba(196, 148, 158, 0.55)";
       c.lineWidth = 2;
@@ -2375,7 +2781,6 @@
       c.textAlign = "center";
       c.textBaseline = "middle";
 
-      // Top editorial pill
       roundRectPath(c, W / 2 - 156, 134, 312, 42, 21);
       c.fillStyle = "#fbf4f6";
       c.fill();
@@ -2390,7 +2795,6 @@
       c.font = `500 24px ${fontSerif}`;
       c.fillText(`${CONFIG.friendName} 的新岁短签`, W / 2, 232);
 
-      // Rose-gold wax seal badge
       const sealY = 348;
       const sealGrad = c.createLinearGradient(W / 2 - 72, sealY - 72, W / 2 + 72, sealY + 72);
       sealGrad.addColorStop(0, "#d8a8a1");
@@ -2416,7 +2820,6 @@
       c.font = `700 33px ${fontSerif}`;
       c.fillText(f.tag, W / 2, sealY + 2);
 
-      // Fortune copy
       c.fillStyle = "#3e2a31";
       c.font = `500 31px ${fontSans}`;
       const lastY = drawWrappedText(c, f.desc, W / 2, 494, 500, 54);
@@ -2446,8 +2849,7 @@
       c.font = `500 21px ${fontSerif}`;
       c.fillText(`祝 ${CONFIG.friendName} 生日快乐，岁岁欢愉从容`, W / 2, divY + 102);
 
-      const nowDate = new Date();
-      const dateStr = `${nowDate.getFullYear()}.${String(nowDate.getMonth() + 1).padStart(2, "0")}.${String(nowDate.getDate()).padStart(2, "0")} · HAPPY BIRTHDAY`;
+      const dateStr = `${getTodayDotDate()} · HAPPY BIRTHDAY`;
       c.fillStyle = "#a78d96";
       c.font = `500 17px ${fontSans}`;
       c.fillText(dateStr, W / 2, H - 118);
@@ -2457,7 +2859,7 @@
 
     function openSaveModal() {
       if (!isFortuneRevealed) revealFortune(true);
-      playSfx("chime", 0.3);
+      playSfx("chime", 0.28);
       const dataUrl = generateFortuneSouvenirUrl();
       saveCardImg.src = dataUrl;
       btnDownloadFortune.href = dataUrl;
@@ -2466,23 +2868,22 @@
     }
 
     function closeSaveModal() {
-      playSfx("pop", 0.2);
+      playSfx("pop", 0.18);
       saveModal.classList.remove("open");
     }
 
     btnSaveFortune.addEventListener("click", openSaveModal);
     btnCloseModal.addEventListener("click", closeSaveModal);
-    saveModal.addEventListener("click", e => {
-      if (e.target === saveModal) closeSaveModal();
-    });
+    saveModal.addEventListener("click", e => { if (e.target === saveModal) closeSaveModal(); });
 
-    // ========= Tap Blank Screen Area -> Soft Starlight Sparkles =========
+    // ========= Tap Blank Screen Area -> Starlight + 4-Char Blessing Micro-Word =========
     document.addEventListener("click", e => {
-      if (e.target && e.target.closest && e.target.closest('button, a, input, [role="button"], .candle-group, .save-modal-sheet, #scratch-canvas')) {
+      if (e.target && e.target.closest && e.target.closest('button, a, input, [role="button"], .candle-flame-spot, .save-modal-sheet, #scratch-canvas, .petal, .wish-lantern')) {
         return;
       }
       starlightTap(e.clientX, e.clientY, 11);
-      playSfx("pop", 0.16);
+      spawnBlessingWord(e.clientX, e.clientY);
+      playSfx("pop", 0.14);
     });
   </script>
 </body>
