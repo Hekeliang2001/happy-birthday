@@ -1,0 +1,2489 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>祝苏培仪生日快乐 ✨</title>
+  <meta name="description" content="一份来自何柯良的小小粉色生日祝福，点开拆封吧 🎂" />
+  <meta property="og:title" content="祝苏培仪生日快乐 ✨" />
+  <meta property="og:description" content="一份来自何柯良的小小粉色生日祝福，点开拆封吧 🎂" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23faf4f5' stroke='%23c4949e' stroke-width='2'/%3E%3Crect x='14' y='34' width='36' height='18' rx='6' fill='%23d89ea9'/%3E%3Cpath d='M14 38 Q20 44 26 38 Q32 44 38 38 Q44 44 50 38 L50 35 Q50 32 46 32 L18 32 Q14 32 14 35 Z' fill='%23fffdfb'/%3E%3Crect x='29.5' y='19' width='5' height='13' rx='2.5' fill='%23e7cbbd'/%3E%3Cpath d='M32 9 C35.5 14 34.5 19 32 20 C29.5 19 28.5 14 32 9 Z' fill='%23e8a87c'/%3E%3C/svg%3E" />
+  <style>
+    :root {
+      --paper-1: #faf4f5;
+      --paper-2: #f3e6e9;
+      --paper-3: #f9f2f4;
+      --card-surface: rgba(255, 253, 253, 0.94);
+      --hairline: rgba(196, 148, 158, 0.42);
+      --hairline-inner: rgba(218, 180, 188, 0.38);
+      --rose-primary: #b66b7d;
+      --rose-deep: #9f5568;
+      --rose-muted: #d6a4b0;
+      --champagne: #c99c8e;
+      --champagne-soft: #ead6ce;
+      --text-main: #3e2a31;
+      --text-sub: #7e646d;
+      --text-faint: #a78d96;
+      --shadow-editorial: 0 22px 54px rgba(132, 82, 96, 0.11);
+      --font-serif: "Songti SC", "STSong", "Noto Serif SC", Georgia, serif;
+      --font-sans: "PingFang SC", -apple-system, BlinkMacSystemFont, "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      font-family: var(--font-sans);
+      color: var(--text-main);
+      background: linear-gradient(155deg, var(--paper-1) 0%, var(--paper-2) 52%, var(--paper-3) 100%);
+      overflow-x: hidden;
+    }
+
+    button, [role="button"], .candle-group {
+      touch-action: manipulation;
+    }
+
+    /* Ambient paper glows */
+    .bg-orb {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(70px);
+      opacity: 0.45;
+      pointer-events: none;
+      z-index: 0;
+    }
+    .bg-orb-1 {
+      width: 320px;
+      height: 320px;
+      background: #eed2da;
+      top: -100px;
+      left: -80px;
+    }
+    .bg-orb-2 {
+      width: 300px;
+      height: 300px;
+      background: #ecd7d1;
+      bottom: -90px;
+      right: -70px;
+    }
+    .bg-orb-3 {
+      width: 200px;
+      height: 200px;
+      background: #f5e6dc;
+      opacity: 0.35;
+      top: 40%;
+      right: 10%;
+    }
+
+    /* Floating subtle Morandi petals */
+    .petal-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 1;
+    }
+    .petal {
+      position: absolute;
+      top: -24px;
+      width: 12px;
+      height: 8px;
+      background: radial-gradient(circle at 30% 30%, #fcf7f8, #dfb7c2);
+      border-radius: 70% 30% 70% 30% / 60% 40% 60% 40%;
+      opacity: 0.55;
+      animation: fall linear infinite;
+    }
+    @keyframes fall {
+      0% { transform: translate3d(0, -10px, 0) rotate(0deg); opacity: 0; }
+      14% { opacity: 0.55; }
+      86% { opacity: 0.5; }
+      100% { transform: translate3d(var(--drift, 50px), 105vh, 0) rotate(300deg); opacity: 0; }
+    }
+
+    /* Twilight Candlelight Overlay */
+    .twilight-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(24, 15, 20, 0.72);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+      z-index: 38;
+    }
+    body.twilight-active .twilight-overlay {
+      opacity: 1;
+    }
+
+    #fx-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 55;
+    }
+
+    /* Top utility bar */
+    .top-controls {
+      position: fixed;
+      top: 14px;
+      right: 14px;
+      z-index: 50;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+    .icon-pill {
+      appearance: none;
+      border: 1px solid var(--hairline);
+      background: rgba(255, 253, 253, 0.86);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      padding: 6px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      box-shadow: 0 4px 14px rgba(132, 82, 96, 0.07);
+      transition: transform 0.18s ease, background 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+    }
+    .icon-pill:hover {
+      background: #fff;
+      border-color: var(--rose-primary);
+      transform: translateY(-1px);
+    }
+    .icon-pill:active {
+      transform: scale(0.96);
+    }
+    .icon-pill.playing {
+      border-color: var(--rose-primary);
+      color: var(--rose-deep);
+      background: rgba(250, 240, 242, 0.96);
+    }
+    .icon-pill-track {
+      color: var(--text-sub);
+      padding: 6px 10px;
+    }
+
+    /* Main centered wrapper */
+    .page-wrap {
+      position: relative;
+      z-index: 10;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 64px 16px 40px;
+    }
+
+    /* ================= STAGE 1: EDITORIAL ENVELOPE ================= */
+    .envelope-stage {
+      width: 100%;
+      max-width: 390px;
+      text-align: center;
+      transition: opacity 0.45s ease, transform 0.45s ease;
+    }
+    .envelope-stage.hide {
+      opacity: 0;
+      transform: translateY(-16px) scale(0.96);
+      pointer-events: none;
+      display: none;
+    }
+
+    .env-eyebrow {
+      display: inline-block;
+      font-family: var(--font-serif);
+      font-size: 11px;
+      letter-spacing: 0.2em;
+      color: var(--rose-deep);
+      background: rgba(255, 253, 253, 0.85);
+      border: 1px solid var(--hairline);
+      padding: 6px 16px;
+      border-radius: 999px;
+      margin-bottom: 22px;
+    }
+
+    .envelope-box {
+      position: relative;
+      width: 296px;
+      height: 198px;
+      margin: 0 auto 26px;
+      cursor: pointer;
+      perspective: 900px;
+      transition: transform 0.25s ease;
+    }
+    .envelope-box:hover {
+      transform: translateY(-4px);
+    }
+
+    .env-back {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(145deg, #ebd6dc, #dfc0c9);
+      border: 1px solid var(--hairline);
+      border-radius: 16px;
+      box-shadow: 0 22px 46px rgba(132, 82, 96, 0.15);
+    }
+
+    .env-letter-peek {
+      position: absolute;
+      left: 18px;
+      right: 18px;
+      top: 16px;
+      height: 150px;
+      background: #fffdfb;
+      border-radius: 10px;
+      border: 1px solid var(--hairline-inner);
+      padding: 22px 14px;
+      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+      box-shadow: 0 4px 12px rgba(62, 42, 49, 0.05);
+    }
+    .env-letter-peek span {
+      display: block;
+      font-family: var(--font-serif);
+      font-size: 13px;
+      color: var(--rose-deep);
+      font-weight: 600;
+      letter-spacing: 0.16em;
+    }
+    .env-letter-peek small {
+      display: block;
+      margin-top: 7px;
+      font-size: 12px;
+      color: var(--text-sub);
+    }
+
+    .env-front-left,
+    .env-front-right,
+    .env-front-bottom {
+      position: absolute;
+      inset: 0;
+      border-radius: 16px;
+      pointer-events: none;
+    }
+    .env-front-left {
+      background: linear-gradient(135deg, #f5eaed 0%, #e8d0d7 100%);
+      clip-path: polygon(0 0, 52% 54%, 0 100%);
+    }
+    .env-front-right {
+      background: linear-gradient(225deg, #f5eaed 0%, #e8d0d7 100%);
+      clip-path: polygon(100% 0, 48% 54%, 100% 100%);
+    }
+    .env-front-bottom {
+      background: linear-gradient(180deg, #eedbe1 0%, #e3c6cf 100%);
+      clip-path: polygon(0 100%, 50% 48%, 100% 100%);
+      border-bottom: 1px solid rgba(196, 148, 158, 0.35);
+    }
+
+    .env-flap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 112px;
+      background: linear-gradient(180deg, #f9f1f3 0%, #ead3da 100%);
+      clip-path: polygon(0 0, 100% 0, 50% 96%);
+      border-top-left-radius: 16px;
+      border-top-right-radius: 16px;
+      transform-origin: top center;
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+      z-index: 3;
+      filter: drop-shadow(0 4px 5px rgba(132, 82, 96, 0.12));
+    }
+
+    .wax-seal {
+      position: absolute;
+      left: 50%;
+      top: 92px;
+      transform: translate(-50%, -50%);
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 34% 30%, #e4b7ac, #b8707d 68%, #965260 100%);
+      border: 1.5px solid rgba(255, 249, 245, 0.72);
+      box-shadow: 0 6px 16px rgba(159, 85, 104, 0.28), inset 0 1px 4px rgba(255, 255, 255, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fffaf8;
+      font-family: var(--font-serif);
+      font-size: 17px;
+      letter-spacing: 0.04em;
+      z-index: 4;
+      transition: transform 0.35s ease, opacity 0.35s ease;
+      animation: pulseSeal 2.4s ease-in-out infinite;
+    }
+    @keyframes pulseSeal {
+      0%, 100% { transform: translate(-50%, -50%) scale(1); }
+      50% { transform: translate(-50%, -50%) scale(1.05); }
+    }
+
+    .envelope-box.opening .env-flap { transform: rotateX(175deg); }
+    .envelope-box.opening .wax-seal { opacity: 0; transform: translate(-50%, -50%) scale(0.5); }
+    .envelope-box.opening .env-letter-peek { transform: translateY(-54px); }
+
+    .env-title {
+      font-family: var(--font-serif);
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      margin: 0 0 10px;
+      color: var(--text-main);
+    }
+    .env-sub {
+      font-size: 13px;
+      color: var(--text-sub);
+      letter-spacing: 0.03em;
+      margin: 0 0 24px;
+    }
+
+    .btn-primary {
+      appearance: none;
+      border: 1px solid rgba(159, 85, 104, 0.3);
+      background: linear-gradient(135deg, #c77b8c 0%, #aa5f72 100%);
+      color: #fffdfd;
+      font-family: var(--font-sans);
+      font-size: 13.5px;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      padding: 11px 28px;
+      border-radius: 999px;
+      cursor: pointer;
+      box-shadow: 0 10px 24px rgba(159, 85, 104, 0.22);
+      transition: transform 0.18s ease, box-shadow 0.18s ease, opacity 0.18s ease;
+    }
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 12px 28px rgba(159, 85, 104, 0.28);
+    }
+    .btn-primary:active { transform: scale(0.97); }
+    .btn-primary:disabled { opacity: 0.68; cursor: default; transform: none; }
+
+    .btn-secondary {
+      appearance: none;
+      border: 1px solid var(--hairline);
+      background: rgba(255, 253, 253, 0.94);
+      color: var(--rose-deep);
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 0.03em;
+      padding: 10px 18px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+    .btn-secondary:hover {
+      background: #faf2f4;
+      border-color: var(--rose-primary);
+    }
+    .btn-secondary:active { transform: scale(0.97); }
+
+    /* ================= STAGE 2: EDITORIAL INVITATION CARD ================= */
+    .card-stage {
+      display: none;
+      width: 100%;
+      max-width: 468px;
+      animation: cardEnter 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .card-stage.show {
+      display: block;
+    }
+    @keyframes cardEnter {
+      from { opacity: 0; transform: translateY(22px) scale(0.975); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .main-card {
+      background: var(--card-surface);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--hairline);
+      border-radius: 24px;
+      padding: 36px 26px 30px;
+      box-shadow: var(--shadow-editorial);
+      text-align: center;
+      position: relative;
+    }
+    /* Rose-gold hairline inset editorial frame */
+    .main-card::after {
+      content: "";
+      position: absolute;
+      inset: 10px;
+      border: 1px solid var(--hairline-inner);
+      border-radius: 16px;
+      pointer-events: none;
+      z-index: 0;
+    }
+    .main-card > * {
+      position: relative;
+      z-index: 1;
+    }
+
+    .ribbon-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-serif);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.22em;
+      color: var(--rose-deep);
+      background: #fbf4f6;
+      border: 1px solid var(--hairline);
+      padding: 5px 15px;
+      border-radius: 999px;
+    }
+
+    .hero-title {
+      font-family: var(--font-serif);
+      font-size: 27px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      margin: 16px 0 8px;
+      color: var(--text-main);
+    }
+
+    .hero-subtitle {
+      font-size: 13px;
+      color: var(--text-sub);
+      letter-spacing: 0.04em;
+      margin: 0;
+    }
+
+    .editorial-divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin: 16px auto 18px;
+      width: 52%;
+    }
+    .editorial-divider::before,
+    .editorial-divider::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--hairline), transparent);
+    }
+    .editorial-divider span {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--champagne);
+    }
+
+    /* ================= CAKE & TWILIGHT SECTION ================= */
+    .cake-section {
+      position: relative;
+      margin: 0 0 20px;
+      padding: 14px 16px 18px;
+      border-radius: 18px;
+      background: linear-gradient(180deg, rgba(250, 242, 244, 0.8) 0%, rgba(255, 253, 253, 0.9) 100%);
+      border: 1px solid var(--hairline-inner);
+      transition: background 0.55s ease, border-color 0.55s ease, box-shadow 0.55s ease;
+    }
+
+    /* Elevate above twilight overlay when candle mode is active */
+    body.twilight-active .cake-section {
+      z-index: 45;
+      background: radial-gradient(circle at 50% 34%, rgba(68, 42, 52, 0.96) 0%, rgba(36, 22, 29, 0.97) 75%);
+      border-color: rgba(230, 186, 168, 0.45);
+      box-shadow: 0 0 70px rgba(246, 198, 128, 0.22), 0 18px 42px rgba(0, 0, 0, 0.42);
+    }
+    body.twilight-active .cake-hint,
+    body.twilight-active .cake-top-label {
+      color: #e2ccd3;
+    }
+    body.twilight-active .twilight-pill {
+      background: rgba(255, 247, 240, 0.16);
+      border-color: rgba(235, 197, 168, 0.55);
+      color: #fce7cf;
+    }
+    body.twilight-active .wish-input {
+      background: rgba(255, 251, 250, 0.14);
+      border-color: rgba(232, 188, 178, 0.48);
+      color: #fff6f7;
+    }
+    body.twilight-active .wish-input::placeholder {
+      color: rgba(242, 214, 220, 0.72);
+    }
+    body.twilight-active .btn-secondary {
+      background: rgba(255, 250, 250, 0.14);
+      border-color: rgba(232, 188, 178, 0.45);
+      color: #fae3e7;
+    }
+    body.twilight-active .mic-status-hint {
+      color: #ebd0d8;
+    }
+
+    .cake-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 4px;
+    }
+    .cake-top-label {
+      font-family: var(--font-serif);
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      color: var(--text-faint);
+      transition: color 0.4s ease;
+    }
+    .twilight-pill {
+      appearance: none;
+      border: 1px solid var(--hairline);
+      background: rgba(255, 253, 253, 0.85);
+      color: var(--text-sub);
+      font-size: 11.5px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .twilight-pill:hover {
+      border-color: var(--rose-primary);
+      color: var(--rose-deep);
+    }
+
+    .cake-stage-box {
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    .candlelight-halo {
+      position: absolute;
+      top: -6px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 170px;
+      height: 120px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 218, 148, 0.52) 0%, rgba(255, 192, 128, 0.16) 50%, transparent 75%);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.5s ease;
+      animation: haloBreath 2.1s ease-in-out infinite;
+    }
+    body.twilight-active .candlelight-halo.lit {
+      opacity: 1;
+    }
+    @keyframes haloBreath {
+      0%, 100% { transform: translateX(-50%) scale(1); }
+      50% { transform: translateX(-50%) scale(1.07); }
+    }
+
+    .cake-svg {
+      position: relative;
+      z-index: 1;
+      width: 212px;
+      height: 174px;
+      display: block;
+      margin: 0 auto;
+      user-select: none;
+    }
+
+    .flame-wrap {
+      transform-origin: center bottom;
+      transform: rotate(var(--flame-tilt, 0deg)) scale(var(--flame-scale, 1));
+      transition: transform 0.08s linear;
+    }
+    .flame {
+      transform-origin: center bottom;
+      animation: flameFlicker 0.6s ease-in-out infinite;
+    }
+    .flame-glow {
+      animation: glowPulse 1s ease-in-out infinite;
+    }
+    @keyframes flameFlicker {
+      0%, 100% { transform: scale(1) rotate(-1.8deg); }
+      50% { transform: scale(0.93, 1.08) rotate(2deg); }
+    }
+    @keyframes glowPulse {
+      0%, 100% { opacity: 0.45; }
+      50% { opacity: 0.8; }
+    }
+    .candle-group {
+      cursor: pointer;
+    }
+    .candle-group.blown .flame,
+    .candle-group.blown .flame-glow {
+      opacity: 0 !important;
+      transform: scale(0.1);
+      animation: none;
+      transition: all 0.28s ease-out;
+    }
+    .smoke {
+      opacity: 0;
+      pointer-events: none;
+    }
+    .candle-group.blown .smoke {
+      animation: smokeRise 0.9s ease-out forwards;
+    }
+    @keyframes smokeRise {
+      0% { opacity: 0.72; transform: translateY(0) scale(0.7); }
+      100% { opacity: 0; transform: translateY(-20px) scale(1.35); }
+    }
+
+    /* Breath Meter */
+    .breath-meter-wrap {
+      display: none;
+      max-width: 260px;
+      margin: 4px auto 10px;
+      text-align: center;
+    }
+    .breath-meter-wrap.active {
+      display: block;
+      animation: cardEnter 0.3s ease forwards;
+    }
+    .breath-label {
+      font-size: 11.5px;
+      color: #f8dce4;
+      margin-bottom: 5px;
+      letter-spacing: 0.04em;
+    }
+    .breath-track {
+      width: 100%;
+      height: 6px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(235, 197, 178, 0.35);
+      overflow: hidden;
+    }
+    .breath-fill {
+      width: 0%;
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #e5b7a7, #f5d8b2);
+      transition: width 0.08s linear;
+    }
+
+    /* Optional Starlight Wish Input */
+    .wish-wrap {
+      position: relative;
+      margin: 4px auto 12px;
+      max-width: 320px;
+    }
+    .wish-input {
+      width: 100%;
+      padding: 9px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--hairline);
+      background: rgba(255, 253, 253, 0.94);
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      font-size: 12.5px;
+      text-align: center;
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease, opacity 0.25s ease, background 0.3s ease, color 0.3s ease;
+    }
+    .wish-input::placeholder {
+      color: var(--text-faint);
+      font-size: 12px;
+    }
+    .wish-input:focus {
+      border-color: var(--rose-primary);
+      box-shadow: 0 0 0 3px rgba(182, 107, 125, 0.12);
+    }
+    .wish-input.faded {
+      opacity: 0.45;
+      pointer-events: none;
+    }
+
+    .cake-actions {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      margin-top: 6px;
+      flex-wrap: wrap;
+    }
+
+    .cake-hint {
+      margin: 10px 0 0;
+      font-size: 12px;
+      color: var(--text-sub);
+      transition: color 0.35s ease;
+    }
+    .mic-status-hint {
+      margin: 6px 0 0;
+      font-size: 11.5px;
+      color: var(--rose-deep);
+      min-height: 16px;
+    }
+
+    /* Floating starlight wish text */
+    .wish-starlight {
+      position: fixed;
+      left: 50%;
+      top: 46%;
+      transform: translate(-50%, 0);
+      z-index: 65;
+      pointer-events: none;
+      padding: 8px 20px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, rgba(255, 250, 248, 0.96), rgba(252, 241, 232, 0.96));
+      border: 1px solid rgba(201, 156, 142, 0.58);
+      box-shadow: 0 8px 28px rgba(159, 85, 104, 0.22), 0 0 18px rgba(242, 212, 178, 0.55);
+      color: var(--rose-deep);
+      font-family: var(--font-serif);
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      white-space: nowrap;
+      max-width: 86vw;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      animation: wishFloatUp 2.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    @keyframes wishFloatUp {
+      0% { opacity: 0; transform: translate(-50%, 16px) scale(0.86); filter: blur(2px); }
+      18% { opacity: 1; transform: translate(-50%, -18px) scale(1.03); filter: blur(0); }
+      75% { opacity: 0.94; transform: translate(-50%, -115px) scale(1); filter: blur(0); }
+      100% { opacity: 0; transform: translate(-50%, -175px) scale(0.92); filter: blur(6px); }
+    }
+
+    /* ================= LITERARY LETTER BLOCK ================= */
+    .message-box {
+      text-align: left;
+      background: rgba(255, 253, 252, 0.95);
+      border: 1px solid var(--hairline-inner);
+      border-radius: 16px;
+      padding: 22px 20px 18px;
+      margin: 0 0 20px;
+      line-height: 1.95;
+      font-size: 14px;
+      color: var(--text-main);
+      position: relative;
+    }
+    .message-box::before {
+      content: "“";
+      position: absolute;
+      top: 6px;
+      left: 14px;
+      font-size: 34px;
+      line-height: 1;
+      color: rgba(201, 156, 142, 0.45);
+      font-family: Georgia, serif;
+    }
+    .message-salutation {
+      font-family: var(--font-serif);
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text-main);
+      margin: 2px 0 8px;
+      letter-spacing: 0.04em;
+    }
+    .message-text {
+      margin: 0;
+      position: relative;
+      z-index: 1;
+      letter-spacing: 0.02em;
+    }
+    .message-sign {
+      margin-top: 14px;
+      text-align: right;
+      font-family: var(--font-serif);
+      font-size: 13px;
+      color: var(--text-sub);
+      letter-spacing: 0.08em;
+    }
+
+    /* ================= SCRATCH-OFF FORTUNE CARD ================= */
+    .fortune-section {
+      margin-top: 4px;
+      text-align: left;
+    }
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+    .section-label {
+      font-family: var(--font-serif);
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--text-main);
+      letter-spacing: 0.04em;
+    }
+    .fortune-meta {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+    .fortune-progress-pill {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--rose-deep);
+      background: #f8ecef;
+      border: 1px solid var(--hairline-inner);
+      padding: 2px 9px;
+      border-radius: 999px;
+    }
+
+    .fortune-scratch-box {
+      position: relative;
+      border-radius: 16px;
+      border: 1px solid var(--hairline);
+      background: linear-gradient(135deg, #fbf4f6 0%, #fffdfd 100%);
+      overflow: hidden;
+      min-height: 112px;
+      display: flex;
+      align-items: center;
+    }
+    .fortune-content {
+      width: 100%;
+      padding: 16px 18px;
+      text-align: left;
+    }
+    .fortune-tag {
+      display: inline-block;
+      font-family: var(--font-serif);
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      color: var(--rose-deep);
+      background: #f6e7ec;
+      border: 1px solid var(--hairline-inner);
+      padding: 2px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    .fortune-desc {
+      margin: 0;
+      font-size: 13.5px;
+      color: var(--text-main);
+      line-height: 1.65;
+      letter-spacing: 0.02em;
+    }
+
+    #scratch-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 5;
+      cursor: grab;
+      touch-action: none;
+      transition: opacity 0.4s ease;
+    }
+    #scratch-canvas:active {
+      cursor: grabbing;
+    }
+    #scratch-canvas.cleared {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .fortune-bottom-bar {
+      margin-top: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .fortune-dots {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .fortune-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #f4e7eb;
+      border: 1px solid var(--hairline);
+      transition: transform 0.25s ease, background 0.25s ease;
+    }
+    .fortune-dot.unlocked {
+      background: linear-gradient(135deg, #c99c8e, #b66b7d);
+      border-color: var(--rose-primary);
+      transform: scale(1.18);
+    }
+    .fortune-btns {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+    .btn-fortune-action {
+      appearance: none;
+      border: 1px solid var(--hairline);
+      background: #fbf4f6;
+      color: var(--rose-deep);
+      font-size: 12px;
+      font-weight: 500;
+      padding: 5px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      transition: transform 0.16s ease, background 0.16s ease, border-color 0.16s ease;
+    }
+    .btn-fortune-action:hover {
+      background: #f5e8ec;
+      border-color: var(--rose-primary);
+    }
+    .btn-fortune-action:active {
+      transform: scale(0.96);
+    }
+
+    .fortune-bonus {
+      display: none;
+      margin-top: 11px;
+      padding: 9px 12px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #fcf8f3 0%, #faf1f4 100%);
+      border: 1px solid rgba(201, 156, 142, 0.45);
+      color: var(--rose-deep);
+      font-family: var(--font-serif);
+      font-size: 12.5px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-align: center;
+      animation: cardEnter 0.45s ease forwards;
+    }
+    .fortune-bonus.show {
+      display: block;
+    }
+
+    /* Footer Sign-off */
+    .footer-action {
+      margin-top: 22px;
+      padding-top: 18px;
+      border-top: 1px dashed var(--hairline);
+    }
+    .accept-reply {
+      margin: 10px 0 0;
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--rose-deep);
+      min-height: 20px;
+    }
+
+    /* Souvenir Card Save Modal */
+    .save-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      background: rgba(42, 28, 34, 0.52);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px 16px;
+    }
+    .save-modal.open {
+      display: flex;
+      animation: fadeOverlay 0.22s ease forwards;
+    }
+    @keyframes fadeOverlay {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    .save-modal-sheet {
+      width: 100%;
+      max-width: 342px;
+      background: #fffdfd;
+      border: 1px solid var(--hairline);
+      border-radius: 22px;
+      padding: 16px 16px 18px;
+      box-shadow: 0 24px 55px rgba(42, 28, 34, 0.28);
+      text-align: center;
+      animation: cardEnter 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .save-card-preview {
+      width: 100%;
+      display: block;
+      border-radius: 14px;
+      border: 1px solid var(--hairline-inner);
+      box-shadow: 0 8px 22px rgba(132, 82, 96, 0.12);
+      -webkit-touch-callout: default;
+      user-select: auto;
+    }
+    .save-modal-tip {
+      margin: 12px 0 12px;
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--rose-deep);
+    }
+    .save-modal-actions {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    @media (max-width: 400px) {
+      .main-card {
+        padding: 30px 18px 24px;
+        border-radius: 20px;
+      }
+      .hero-title {
+        font-size: 24px;
+      }
+      .envelope-box {
+        width: 266px;
+        height: 180px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-orb bg-orb-1"></div>
+  <div class="bg-orb bg-orb-2"></div>
+  <div class="bg-orb bg-orb-3"></div>
+  <div class="petal-layer" id="petal-layer"></div>
+  <div class="twilight-overlay" id="twilight-overlay"></div>
+  <canvas id="fx-canvas"></canvas>
+
+  <!-- Top Controls -->
+  <div class="top-controls">
+    <button id="btn-music" class="icon-pill" type="button" aria-label="播放八音盒音乐">
+      <span id="music-icon">🎵</span>
+      <span id="music-label">八音盒</span>
+    </button>
+    <button id="btn-track" class="icon-pill icon-pill-track" type="button" aria-label="切换八音盒曲目">
+      <span id="track-label">曲目 1/2</span>
+    </button>
+    <button id="btn-firework" class="icon-pill" type="button">
+      <span>✨</span>
+      <span>礼花</span>
+    </button>
+  </div>
+
+  <main class="page-wrap">
+    <!-- Stage 1: Editorial Envelope -->
+    <section id="envelope-stage" class="envelope-stage">
+      <div class="env-eyebrow">BIRTHDAY INVITATION · FOR YOU</div>
+
+      <div id="envelope-box" class="envelope-box" role="button" tabindex="0" aria-label="拆开生日信封">
+        <div class="env-back"></div>
+        <div class="env-letter-peek">
+          <span>HAPPY BIRTHDAY</span>
+          <small>致苏培仪的一封生日小笺</small>
+        </div>
+        <div class="env-front-left"></div>
+        <div class="env-front-right"></div>
+        <div class="env-front-bottom"></div>
+        <div class="env-flap"></div>
+        <div class="wax-seal">仪</div>
+      </div>
+
+      <h1 id="env-title" class="env-title">苏培仪，展信佳</h1>
+      <p class="env-sub">一封轻盈的生日小笺，轻点火漆拆封</p>
+      <button id="btn-open" class="btn-primary" type="button">拆开祝福</button>
+    </section>
+
+    <!-- Stage 2: Main Editorial Card -->
+    <section id="card-stage" class="card-stage">
+      <article class="main-card">
+        <div class="ribbon-badge">HAPPY BIRTHDAY</div>
+        <h1 id="hero-title" class="hero-title">苏培仪，生日快乐</h1>
+        <p id="hero-subtitle" class="hero-subtitle">愿你新的一岁，松弛明亮，顺遂常安</p>
+        <div class="editorial-divider"><span></span></div>
+
+        <!-- Cake + Candlelight Twilight + Mic Blow-out + Starlight Wish -->
+        <div class="cake-section" id="cake-section">
+          <div class="cake-header">
+            <span class="cake-top-label">MAKE A WISH</span>
+            <button id="btn-twilight" class="twilight-pill" type="button">🌙 烛光</button>
+          </div>
+
+          <div class="cake-stage-box">
+            <div class="candlelight-halo lit" id="candlelight-halo"></div>
+            <svg class="cake-svg" viewBox="0 0 240 195" aria-label="莫兰迪粉草莓生日蛋糕">
+              <defs>
+                <linearGradient id="cakeBottom" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#e3b6c1" />
+                  <stop offset="100%" stop-color="#cf92a1" />
+                </linearGradient>
+                <linearGradient id="cakeTop" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#f0d5dc" />
+                  <stop offset="100%" stop-color="#e3b6c1" />
+                </linearGradient>
+                <radialGradient id="flameGlowGrad" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#fde6a8" stop-opacity="0.92" />
+                  <stop offset="100%" stop-color="#fde6a8" stop-opacity="0" />
+                </radialGradient>
+              </defs>
+
+              <!-- Porcelain Plate -->
+              <ellipse cx="120" cy="172" rx="90" ry="12" fill="#efe2e6" />
+              <ellipse cx="120" cy="170" rx="78" ry="8.5" fill="#fffdfd" stroke="#dfccd1" stroke-width="0.9" />
+
+              <!-- Bottom tier -->
+              <rect x="48" y="114" width="144" height="52" rx="14" fill="url(#cakeBottom)" />
+              <path d="M48 124 Q60 136 72 124 Q84 138 96 124 Q108 136 120 124 Q132 138 144 124 Q156 136 168 124 Q180 137 192 124 L192 118 Q192 112 184 112 L56 112 Q48 112 48 118 Z" fill="#fffcfb" />
+
+              <!-- Rose-gold pearls -->
+              <circle cx="72" cy="148" r="2.8" fill="#fdf6f3" opacity="0.9" />
+              <circle cx="96" cy="151" r="2.8" fill="#e6c4b8" opacity="0.95" />
+              <circle cx="120" cy="148" r="2.8" fill="#fdf6f3" opacity="0.9" />
+              <circle cx="144" cy="151" r="2.8" fill="#e6c4b8" opacity="0.95" />
+              <circle cx="168" cy="148" r="2.8" fill="#fdf6f3" opacity="0.9" />
+
+              <!-- Top tier -->
+              <rect x="70" y="76" width="100" height="40" rx="12" fill="url(#cakeTop)" />
+              <path d="M70 85 Q82 95 95 85 Q107 97 120 85 Q133 95 145 85 Q157 95 170 85 L170 80 Q170 74 162 74 L78 74 Q70 74 70 80 Z" fill="#fffdfd" />
+
+              <!-- Muted editorial berries on top rim -->
+              <g transform="translate(82, 69)">
+                <path d="M0 4 C0 -3 12 -3 12 4 C12 9 8 12 6 12 C4 12 0 9 0 4 Z" fill="#c96879" />
+                <path d="M3 1 L6 -2 L9 1" fill="none" stroke="#85a68c" stroke-width="1.6" stroke-linecap="round" />
+              </g>
+              <g transform="translate(146, 69)">
+                <path d="M0 4 C0 -3 12 -3 12 4 C12 9 8 12 6 12 C4 12 0 9 0 4 Z" fill="#c96879" />
+                <path d="M3 1 L6 -2 L9 1" fill="none" stroke="#85a68c" stroke-width="1.6" stroke-linecap="round" />
+              </g>
+
+              <!-- Delicate ribbon bow -->
+              <g transform="translate(120, 134)">
+                <path d="M0 0 C-7 -5.5 -13 -2.5 -11 2 C-9 5.5 -3 3.8 0 1 Z" fill="#b66b7d" />
+                <path d="M0 0 C7 -5.5 13 -2.5 11 2 C9 5.5 3 3.8 0 1 Z" fill="#b66b7d" />
+                <circle cx="0" cy="1" r="2.4" fill="#ead6ce" />
+              </g>
+
+              <!-- 3 Clickable Candles -->
+              <g class="candle-group" data-candle="0">
+                <circle class="flame-glow" cx="95" cy="30" r="15" fill="url(#flameGlowGrad)" />
+                <rect x="91.5" y="46" width="7" height="28" rx="3.5" fill="#faf2f4" stroke="#dfb9c3" stroke-width="1" />
+                <line x1="91.5" y1="54" x2="98.5" y2="51.5" stroke="#c99c8e" stroke-width="1.4" />
+                <line x1="91.5" y1="63" x2="98.5" y2="60.5" stroke="#c99c8e" stroke-width="1.4" />
+                <line x1="95" y1="41" x2="95" y2="46" stroke="#7e646d" stroke-width="1.4" />
+                <g class="flame-wrap" style="transform-origin:95px 41px;">
+                  <path class="flame" style="transform-origin:95px 41px;" d="M95 21 C100.5 29 99.5 39 95 41 C90.5 39 89.5 29 95 21 Z" fill="#e89b65" />
+                  <path class="flame" style="transform-origin:95px 40px;" d="M95 27 C97.8 32 97.3 38 95 39.5 C92.7 38 92.2 32 95 27 Z" fill="#fdf1b8" />
+                </g>
+                <circle class="smoke" cx="95" cy="36" r="4" fill="#d8c8ce" />
+              </g>
+
+              <g class="candle-group" data-candle="1">
+                <circle class="flame-glow" cx="120" cy="24" r="16" fill="url(#flameGlowGrad)" />
+                <rect x="116.5" y="40" width="7" height="34" rx="3.5" fill="#fcf8f3" stroke="#e1c3b6" stroke-width="1" />
+                <line x1="116.5" y1="50" x2="123.5" y2="47.5" stroke="#c99c8e" stroke-width="1.4" />
+                <line x1="116.5" y1="61" x2="123.5" y2="58.5" stroke="#c99c8e" stroke-width="1.4" />
+                <line x1="120" y1="35" x2="120" y2="40" stroke="#7e646d" stroke-width="1.4" />
+                <g class="flame-wrap" style="transform-origin:120px 35px;">
+                  <path class="flame" style="transform-origin:120px 35px;" d="M120 15 C125.5 23 124.5 33 120 35 C115.5 33 114.5 23 120 15 Z" fill="#e89b65" />
+                  <path class="flame" style="transform-origin:120px 34px;" d="M120 21 C122.8 26 122.3 32 120 33.5 C117.7 32 117.2 26 120 21 Z" fill="#fdf1b8" />
+                </g>
+                <circle class="smoke" cx="120" cy="30" r="4" fill="#d8c8ce" />
+              </g>
+
+              <g class="candle-group" data-candle="2">
+                <circle class="flame-glow" cx="145" cy="30" r="15" fill="url(#flameGlowGrad)" />
+                <rect x="141.5" y="46" width="7" height="28" rx="3.5" fill="#f7f2f5" stroke="#d5bfd0" stroke-width="1" />
+                <line x1="141.5" y1="54" x2="148.5" y2="51.5" stroke="#c99c8e" stroke-width="1.4" />
+                <line x1="141.5" y1="63" x2="148.5" y2="60.5" stroke="#c99c8e" stroke-width="1.4" />
+                <line x1="145" y1="41" x2="145" y2="46" stroke="#7e646d" stroke-width="1.4" />
+                <g class="flame-wrap" style="transform-origin:145px 41px;">
+                  <path class="flame" style="transform-origin:145px 41px;" d="M145 21 C150.5 29 149.5 39 145 41 C140.5 39 139.5 29 145 21 Z" fill="#e89b65" />
+                  <path class="flame" style="transform-origin:145px 40px;" d="M145 27 C147.8 32 147.3 38 145 39.5 C142.7 38 142.2 32 145 27 Z" fill="#fdf1b8" />
+                </g>
+                <circle class="smoke" cx="145" cy="36" r="4" fill="#d8c8ce" />
+              </g>
+            </svg>
+          </div>
+
+          <!-- Real-time Microphone Breath Progress -->
+          <div id="breath-meter-wrap" class="breath-meter-wrap">
+            <div id="breath-label" class="breath-label">对着手机麦克风轻轻吹气…</div>
+            <div class="breath-track">
+              <div id="breath-fill" class="breath-fill"></div>
+            </div>
+          </div>
+
+          <div class="wish-wrap">
+            <input id="wish-input" class="wish-input" type="text" maxlength="36" autocomplete="off" placeholder="✨ 悄悄写下一个今年的小心愿（可选，仅本地展示）" aria-label="写下生日小愿望" />
+          </div>
+
+          <div class="cake-actions">
+            <button id="btn-mic-blow" class="btn-primary" type="button">🎙️ 开启吹气许愿</button>
+            <button id="btn-blow" class="btn-secondary" type="button">轻点吹灭</button>
+            <button id="btn-relight" class="btn-secondary" type="button" style="display:none;">重新点亮</button>
+          </div>
+          <p id="cake-hint" class="cake-hint">可开启吹气模式对着手机吹灭，或直接轻点蜡烛许愿</p>
+          <p id="mic-status-hint" class="mic-status-hint"></p>
+        </div>
+
+        <!-- Literary Editorial Letter -->
+        <div class="message-box">
+          <div class="message-salutation">苏培仪，生日快乐。</div>
+          <p id="greeting-body" class="message-text">
+            愿你新的一岁，日子松弛明亮，有喜欢的事可奔赴，也有随时停下来看风景的自在。愿三餐合胃、好梦常安，工作与生活皆顺遂轻盈，偶尔还能撞见不期而遇的小欢喜。
+          </p>
+          <div id="greeting-sign" class="message-sign">—— 何柯良</div>
+        </div>
+
+        <!-- Rose-Gold Foil Scratch-Off Lucky Fortune Card -->
+        <div class="fortune-section">
+          <div class="section-head">
+            <span class="section-label">新岁好运签</span>
+            <span class="fortune-meta">
+              <span id="fortune-progress" class="fortune-progress-pill">已解锁 0 / 6</span>
+            </span>
+          </div>
+
+          <div id="fortune-scratch-box" class="fortune-scratch-box">
+            <div class="fortune-content">
+              <span id="fortune-tag" class="fortune-tag">顺遂签</span>
+              <p id="fortune-desc" class="fortune-desc">新岁一路顺风，所行皆坦途，烦心事自动绕道。</p>
+            </div>
+            <canvas id="scratch-canvas" aria-label="刮开玫瑰金箔查看新岁好运签"></canvas>
+          </div>
+
+          <div class="fortune-bottom-bar">
+            <div id="fortune-dots" class="fortune-dots" aria-label="好运签收集进度"></div>
+            <div class="fortune-btns">
+              <button id="btn-fortune-action" class="btn-fortune-action" type="button">直接揭晓</button>
+              <button id="btn-save-fortune" class="btn-fortune-action" type="button">📸 存图留念</button>
+            </div>
+          </div>
+          <div id="fortune-bonus" class="fortune-bonus">✦ 已集齐 6/6 新岁好运签 · 今年好运全满格 ✦</div>
+        </div>
+
+        <!-- Footer Sign-off -->
+        <div class="footer-action">
+          <button id="btn-accept" class="btn-secondary" type="button">收下这份生日祝福 🎀</button>
+          <p id="accept-reply" class="accept-reply"></p>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <!-- Souvenir Fortune Card Modal -->
+  <div id="save-modal" class="save-modal" role="dialog" aria-modal="true" aria-label="好运签纪念图">
+    <div class="save-modal-sheet">
+      <img id="save-card-img" class="save-card-preview" alt="新岁好运签纪念卡" />
+      <p class="save-modal-tip">长按上方图片即可保存到相册 🎀</p>
+      <div class="save-modal-actions">
+        <a id="btn-download-fortune" class="btn-secondary" download="新岁好运签.png" href="#" style="text-decoration:none;padding:8px 16px;">下载图片</a>
+        <button id="btn-close-modal" class="btn-primary" type="button" style="padding:8px 20px;font-size:13px;">关闭</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const CONFIG = {
+      friendName: "苏培仪",
+      senderName: "何柯良",
+      subtitle: "愿你新的一岁，松弛明亮，顺遂常安",
+      message: "愿你新的一岁，日子松弛明亮，有喜欢的事可奔赴，也有随时停下来看风景的自在。愿三餐合胃、好梦常安，工作与生活皆顺遂轻盈，偶尔还能撞见不期而遇的小欢喜。"
+    };
+
+    const FORTUNES = [
+      { tag: "顺遂签", desc: "新岁一路顺风，所行皆坦途，烦心事自动绕道。" },
+      { tag: "食味签", desc: "四季三餐皆合胃口，甜点与晚风都恰好治愈，吃得尽兴又轻盈。" },
+      { tag: "晴朗签", desc: "出门常遇好天气，小确幸不请自来，抬头总有温柔光景。" },
+      { tag: "安眠签", desc: "夜里好梦沉沉，醒来神清气爽，每一天都从容元气。" },
+      { tag: "丰盈签", desc: "钱包渐渐丰盈，喜欢的小物件都能轻松带回家，底气自在。" },
+      { tag: "自在签", desc: "按自己的节奏慢慢走，不被喧嚣催促，岁岁欢愉且从容。" }
+    ];
+
+    document.title = `祝${CONFIG.friendName}生日快乐 ✨`;
+    document.getElementById("hero-subtitle").textContent = CONFIG.subtitle;
+    document.getElementById("greeting-body").textContent = CONFIG.message;
+    document.getElementById("greeting-sign").textContent = `—— ${CONFIG.senderName}`;
+
+    // ========= Falling Morandi Petals =========
+    const petalLayer = document.getElementById("petal-layer");
+    for (let i = 0; i < 14; i++) {
+      const p = document.createElement("span");
+      p.className = "petal";
+      p.style.left = `${Math.random() * 100}%`;
+      p.style.animationDuration = `${8 + Math.random() * 7}s`;
+      p.style.animationDelay = `${-Math.random() * 12}s`;
+      p.style.setProperty("--drift", `${(Math.random() - 0.35) * 130}px`);
+      p.style.transform = `scale(${0.68 + Math.random() * 0.65})`;
+      petalLayer.appendChild(p);
+    }
+
+    // ========= Canvas Confetti & Rose-Gold Starlight =========
+    const canvas = document.getElementById("fx-canvas");
+    const ctx = canvas.getContext("2d");
+    let particles = [];
+    let rafId = null;
+
+    function resizeCanvas() {
+      const dpr = window.devicePixelRatio || 1;
+      canvas.width = window.innerWidth * dpr;
+      canvas.height = window.innerHeight * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    window.addEventListener("resize", resizeCanvas);
+    resizeCanvas();
+
+    const COLORS = ["#c98897", "#b66b7d", "#e3c0b3", "#ebd7c4", "#d9a9b5", "#fffaf8"];
+
+    function burst(x, y, count = 50) {
+      for (let i = 0; i < count; i++) {
+        const angle = Math.random() * Math.PI * 2;
+        const speed = 2.0 + Math.random() * 6.0;
+        particles.push({
+          x,
+          y,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed - 2.0,
+          size: 4 + Math.random() * 4.2,
+          color: COLORS[Math.floor(Math.random() * COLORS.length)],
+          shape: Math.random() > 0.35 ? "rect" : "circle",
+          rot: Math.random() * Math.PI * 2,
+          vrot: (Math.random() - 0.5) * 0.22,
+          life: 1
+        });
+      }
+      if (!rafId) animateFx();
+    }
+
+    function celebrate() {
+      const w = window.innerWidth;
+      const h = window.innerHeight;
+      burst(w * 0.5, h * 0.34, 64);
+      setTimeout(() => burst(w * 0.26, h * 0.42, 38), 180);
+      setTimeout(() => burst(w * 0.74, h * 0.42, 38), 340);
+    }
+
+    function starlightTap(x, y, count = 11) {
+      const starColors = ["#d69aa8", "#e8cabd", "#b66b7d", "#fdf7f2", "#c99c8e"];
+      for (let i = 0; i < count; i++) {
+        const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.4;
+        const speed = 1.0 + Math.random() * 2.5;
+        particles.push({
+          x,
+          y,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed - 0.7,
+          size: 4.5 + Math.random() * 4.5,
+          color: starColors[i % starColors.length],
+          shape: i % 3 === 0 ? "circle" : "star",
+          rot: Math.random() * Math.PI,
+          vrot: (Math.random() - 0.5) * 0.12,
+          life: 0.92,
+          gravity: 0.035,
+          decay: 0.025
+        });
+      }
+      if (!rafId) animateFx();
+    }
+
+    function drawFourPointStar(r) {
+      ctx.beginPath();
+      for (let i = 0; i < 8; i++) {
+        const rad = i % 2 === 0 ? r : r * 0.34;
+        const a = (i * Math.PI) / 4;
+        const px = Math.cos(a) * rad;
+        const py = Math.sin(a) * rad;
+        if (i === 0) ctx.moveTo(px, py);
+        else ctx.lineTo(px, py);
+      }
+      ctx.closePath();
+      ctx.fill();
+    }
+
+    function animateFx() {
+      ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+      particles = particles.filter(p => p.life > 0.02 && p.y < window.innerHeight + 30);
+      for (const p of particles) {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += p.gravity !== undefined ? p.gravity : 0.12;
+        p.vx *= 0.985;
+        p.rot += p.vrot;
+        p.life -= p.decay !== undefined ? p.decay : 0.011;
+        ctx.save();
+        ctx.globalAlpha = Math.max(0, p.life);
+        ctx.translate(p.x, p.y);
+        ctx.rotate(p.rot);
+        ctx.fillStyle = p.color;
+        if (p.shape === "star") {
+          drawFourPointStar(p.size * 0.72);
+        } else if (p.shape === "circle") {
+          ctx.beginPath();
+          ctx.arc(0, 0, p.size * 0.48, 0, Math.PI * 2);
+          ctx.fill();
+        } else {
+          ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.62);
+        }
+        ctx.restore();
+      }
+      if (particles.length > 0) rafId = requestAnimationFrame(animateFx);
+      else rafId = null;
+    }
+
+    // ========= Upgraded Offline Crystal Music Box (2 Tracks + Reverb + Subtle SFX) =========
+    const SAMPLE_RATE = 22050;
+
+    function encodeWavBlob(samples) {
+      let peak = 0;
+      for (let i = 0; i < samples.length; i++) {
+        const a = Math.abs(samples[i]);
+        if (a > peak) peak = a;
+      }
+      const scale = peak > 0.001 ? Math.min(0.8 / peak, 1.0) : 1.0;
+
+      const buf = new ArrayBuffer(44 + samples.length * 2);
+      const view = new DataView(buf);
+      const writeStr = (off, s) => {
+        for (let i = 0; i < s.length; i++) view.setUint8(off + i, s.charCodeAt(i));
+      };
+      writeStr(0, "RIFF");
+      view.setUint32(4, 36 + samples.length * 2, true);
+      writeStr(8, "WAVE");
+      writeStr(12, "fmt ");
+      view.setUint32(16, 16, true);
+      view.setUint16(20, 1, true);
+      view.setUint16(22, 1, true);
+      view.setUint32(24, SAMPLE_RATE, true);
+      view.setUint32(28, SAMPLE_RATE * 2, true);
+      view.setUint16(32, 2, true);
+      view.setUint16(34, 16, true);
+      writeStr(36, "data");
+      view.setUint32(40, samples.length * 2, true);
+
+      let offset = 44;
+      for (let i = 0; i < samples.length; i++) {
+        const v = Math.max(-1, Math.min(1, samples[i] * scale));
+        view.setInt16(offset, v < 0 ? v * 32768 : v * 32767, true);
+        offset += 2;
+      }
+      return new Blob([buf], { type: "audio/wav" });
+    }
+
+    // Celesta / crystal music-box tone with warm partials
+    function addCrystalTone(buf, freq, startSec, durSec, amp = 0.45) {
+      const startIdx = Math.floor(startSec * SAMPLE_RATE);
+      const totalIdx = Math.min(buf.length - startIdx, Math.floor((durSec + 0.95) * SAMPLE_RATE));
+      const w1 = 2 * Math.PI * freq;
+      const w2 = 2 * Math.PI * freq * 2;
+      const w3 = 2 * Math.PI * freq * 3;
+      const decay1 = 2.1 / Math.max(durSec, 0.45);
+      const decay2 = 5.4 / Math.max(durSec, 0.45);
+
+      for (let i = 0; i < totalIdx; i++) {
+        const t = i / SAMPLE_RATE;
+        const attack = t < 0.012 ? t / 0.012 : 1;
+        const env1 = attack * Math.exp(-t * decay1);
+        const env2 = attack * Math.exp(-t * decay2);
+        const env3 = attack * Math.exp(-t * 28);
+        const s =
+          Math.sin(w1 * t) * env1 +
+          0.22 * Math.sin(w2 * t) * env2 +
+          0.05 * Math.sin(w3 * t) * env3;
+        buf[startIdx + i] += s * amp;
+      }
+    }
+
+    // Warm low-register chord pad
+    function addWarmPad(buf, freq, startSec, durSec, amp = 0.14) {
+      const startIdx = Math.floor(startSec * SAMPLE_RATE);
+      const totalIdx = Math.min(buf.length - startIdx, Math.floor((durSec + 1.2) * SAMPLE_RATE));
+      const w1 = 2 * Math.PI * freq;
+      const w2 = 2 * Math.PI * freq * 2;
+      for (let i = 0; i < totalIdx; i++) {
+        const t = i / SAMPLE_RATE;
+        const attack = t < 0.045 ? t / 0.045 : 1;
+        const env = attack * Math.exp(-t * 1.45);
+        buf[startIdx + i] += (Math.sin(w1 * t) + 0.12 * Math.sin(w2 * t)) * env * amp;
+      }
+    }
+
+    // Gentle multi-tap crystal reverb tail (65ms / 115ms / 175ms)
+    function applyGentleReverb(samples) {
+      const out = new Float32Array(samples.length);
+      const taps = [
+        { delay: Math.floor(0.065 * SAMPLE_RATE), gain: 0.22 },
+        { delay: Math.floor(0.115 * SAMPLE_RATE), gain: 0.14 },
+        { delay: Math.floor(0.175 * SAMPLE_RATE), gain: 0.09 }
+      ];
+      for (let i = 0; i < samples.length; i++) {
+        let v = samples[i];
+        for (const t of taps) {
+          if (i >= t.delay) v += samples[i - t.delay] * t.gain;
+        }
+        out[i] = v;
+      }
+      return out;
+    }
+
+    const F_NOTES = {
+      C4: 261.63, D4: 293.66, E4: 329.63, F4: 349.23, G4: 392.00, A4: 440.00, Bb4: 466.16,
+      C5: 523.25, D5: 587.33, E5: 659.25, F5: 698.46, G5: 783.99, A5: 880.00, Bb5: 932.33,
+      C6: 1046.50, D6: 1174.66
+    };
+
+    function renderScoreWav(score, tailSec = 1.2) {
+      let totalSec = 0.1;
+      for (const [, dur] of score) totalSec += dur;
+      totalSec += tailSec;
+      const dry = new Float32Array(Math.ceil(totalSec * SAMPLE_RATE));
+      let t = 0.1;
+      for (const [note, dur, acc] of score) {
+        addCrystalTone(dry, F_NOTES[note], t, dur, 0.44);
+        if (Array.isArray(acc)) {
+          acc.forEach(a => addWarmPad(dry, F_NOTES[a], t, dur * 1.35, 0.11));
+        } else if (acc) {
+          addWarmPad(dry, F_NOTES[acc], t, dur * 1.35, 0.14);
+        }
+        t += dur;
+      }
+      return URL.createObjectURL(encodeWavBlob(applyGentleReverb(dry)));
+    }
+
+    // Track 1: Slow lyrical Happy Birthday (~92 BPM)
+    const TRACK_1_SCORE = [
+      ["C5", 0.42], ["C5", 0.22],
+      ["D5", 0.65, ["F4", "A4"]], ["C5", 0.65, "C5"], ["F5", 0.65, "A4"], ["E5", 1.18, ["C4", "G4"]],
+      ["C5", 0.42], ["C5", 0.22],
+      ["D5", 0.65, ["C4", "G4"]], ["C5", 0.65, "Bb4"], ["G5", 0.65, "E4"], ["F5", 1.18, ["F4", "A4"]],
+      ["C5", 0.42], ["C5", 0.22],
+      ["C6", 0.65, ["F4", "C5"]], ["A5", 0.65, "A4"], ["F5", 0.65, "F4"], ["E5", 0.65, ["Bb4", "D4"]], ["D5", 1.08, "F4"],
+      ["Bb5", 0.42], ["Bb5", 0.22],
+      ["A5", 0.65, ["F4", "C5"]], ["F5", 0.65, "A4"], ["G5", 0.65, ["C4", "E4"]], ["F5", 1.55, ["F4", "A4", "C5"]]
+    ];
+
+    // Track 2: Soothing Lullaby Little Star Variation
+    const TRACK_2_SCORE = [
+      ["C5", 0.58, ["F4", "C5"]], ["C5", 0.58], ["G5", 0.58, ["E4", "G4"]], ["G5", 0.58],
+      ["A5", 0.58, ["F4", "A4"]], ["A5", 0.58], ["G5", 1.15, ["C4", "G4"]],
+      ["F5", 0.58, ["Bb4", "D4"]], ["F5", 0.58], ["E5", 0.58, ["C4", "G4"]], ["E5", 0.58],
+      ["D5", 0.58, ["G4", "Bb4"]], ["D5", 0.58], ["C5", 1.15, ["C4", "E4"]],
+      ["G5", 0.58, ["C4", "E4"]], ["G5", 0.58], ["F5", 0.58, ["F4", "A4"]], ["F5", 0.58],
+      ["E5", 0.58, ["C4", "G4"]], ["E5", 0.58], ["D5", 1.15, ["G4", "Bb4"]],
+      ["C5", 0.58, ["F4", "A4"]], ["C5", 0.58], ["G5", 0.58, ["E4", "G4"]], ["G5", 0.58],
+      ["A5", 0.58, ["F4", "A4"]], ["A5", 0.58], ["G5", 1.15, ["C4", "G4"]],
+      ["F5", 0.58, ["Bb4", "D4"]], ["F5", 0.58], ["E5", 0.58, ["C4", "G4"]], ["E5", 0.58],
+      ["D5", 0.58, ["G4", "Bb4"]], ["D5", 0.58], ["C5", 1.45, ["C4", "E4", "G4"]]
+    ];
+
+    function buildSfxUrls() {
+      const make = (sec, fn) => {
+        const buf = new Float32Array(Math.ceil(sec * SAMPLE_RATE));
+        fn(buf);
+        return URL.createObjectURL(encodeWavBlob(applyGentleReverb(buf)));
+      };
+
+      const pop = make(0.13, buf => {
+        for (let i = 0; i < buf.length; i++) {
+          const t = i / SAMPLE_RATE;
+          const freq = 500 + 340 * Math.min(t / 0.05, 1);
+          const env = (t < 0.008 ? t / 0.008 : 1) * Math.exp(-t * 36);
+          buf[i] = Math.sin(2 * Math.PI * freq * t) * env * 0.42;
+        }
+      });
+
+      const open = make(0.75, buf => {
+        [523.25, 659.25, 783.99, 1046.5, 1318.5].forEach((f, idx) => {
+          addCrystalTone(buf, f, idx * 0.068, 0.3, 0.34);
+        });
+      });
+
+      const sparkle = make(0.62, buf => {
+        [880, 1174.66, 1396.91, 1760].forEach((f, idx) => {
+          addCrystalTone(buf, f, idx * 0.055, 0.25, 0.3);
+        });
+      });
+
+      const chime = make(0.48, buf => {
+        addCrystalTone(buf, 783.99, 0.0, 0.22, 0.38);
+        addCrystalTone(buf, 1174.66, 0.08, 0.28, 0.35);
+      });
+
+      const blow = make(0.58, buf => {
+        let lp = 0;
+        for (let i = 0; i < Math.floor(0.28 * SAMPLE_RATE); i++) {
+          const t = i / SAMPLE_RATE;
+          const env = Math.sin(Math.PI * (t / 0.28)) * 0.22;
+          const noise = Math.random() * 2 - 1;
+          lp = lp * 0.88 + noise * 0.12;
+          buf[i] += lp * env;
+        }
+        addCrystalTone(buf, 1046.5, 0.18, 0.24, 0.28);
+        addCrystalTone(buf, 1318.5, 0.26, 0.28, 0.3);
+      });
+
+      return { pop, open, sparkle, chime, blow };
+    }
+
+    const TRACKS = [
+      { title: "生日快乐", url: renderScoreWav(TRACK_1_SCORE) },
+      { title: "小星星变奏", url: renderScoreWav(TRACK_2_SCORE) }
+    ];
+    let currentTrackIdx = 0;
+    const sfxUrls = buildSfxUrls();
+
+    const bgmAudio = new Audio(TRACKS[0].url);
+    bgmAudio.loop = true;
+    bgmAudio.volume = 0.65;
+    bgmAudio.setAttribute("playsinline", "");
+    bgmAudio.setAttribute("webkit-playsinline", "");
+
+    const btnMusic = document.getElementById("btn-music");
+    const musicIcon = document.getElementById("music-icon");
+    const musicLabel = document.getElementById("music-label");
+    const btnTrack = document.getElementById("btn-track");
+    const trackLabel = document.getElementById("track-label");
+
+    let isPlaying = false;
+    let userManuallyStopped = false;
+    let pausedByHide = false;
+
+    function syncMusicUI(playing) {
+      isPlaying = playing;
+      btnMusic.classList.toggle("playing", playing);
+      musicIcon.textContent = playing ? "🎶" : "🎵";
+      musicLabel.textContent = playing ? "播放中" : "八音盒";
+    }
+
+    bgmAudio.addEventListener("play", () => syncMusicUI(true));
+    bgmAudio.addEventListener("pause", () => syncMusicUI(false));
+
+    function playSfx(name, vol = 0.34) {
+      try {
+        const url = sfxUrls[name];
+        if (!url) return;
+        const a = new Audio(url);
+        a.volume = vol;
+        a.setAttribute("playsinline", "");
+        a.setAttribute("webkit-playsinline", "");
+        const p = a.play();
+        if (p && typeof p.catch === "function") p.catch(() => {});
+      } catch (e) {}
+    }
+
+    function startMusic(isAuto = false) {
+      if (isAuto && userManuallyStopped) return;
+      if (!bgmAudio.paused) {
+        syncMusicUI(true);
+        return;
+      }
+      if (!isAuto) userManuallyStopped = false;
+      try {
+        const p = bgmAudio.play();
+        if (p && typeof p.then === "function") {
+          p.then(() => syncMusicUI(true)).catch(() => syncMusicUI(false));
+        }
+      } catch (e) {
+        syncMusicUI(false);
+      }
+    }
+
+    function stopMusic(manual = true) {
+      if (manual) userManuallyStopped = true;
+      try { bgmAudio.pause(); } catch (e) {}
+      syncMusicUI(false);
+    }
+
+    btnMusic.addEventListener("click", (e) => {
+      e.stopPropagation();
+      if (isPlaying) {
+        playSfx("pop", 0.24);
+        stopMusic(true);
+      } else {
+        playSfx("pop", 0.24);
+        startMusic(false);
+      }
+    });
+
+    btnTrack.addEventListener("click", (e) => {
+      e.stopPropagation();
+      playSfx("chime", 0.28);
+      currentTrackIdx = (currentTrackIdx + 1) % TRACKS.length;
+      trackLabel.textContent = `曲目 ${currentTrackIdx + 1}/${TRACKS.length}`;
+      const shouldResume = isPlaying || !userManuallyStopped;
+      bgmAudio.pause();
+      bgmAudio.src = TRACKS[currentTrackIdx].url;
+      bgmAudio.currentTime = 0;
+      if (shouldResume) {
+        userManuallyStopped = false;
+        startMusic(false);
+      }
+    });
+
+    startMusic(true);
+
+    function unlockWeChatAutoplay() {
+      if (userManuallyStopped) return;
+      if (window.WeixinJSBridge && typeof window.WeixinJSBridge.invoke === "function") {
+        window.WeixinJSBridge.invoke("getNetworkType", {}, () => startMusic(true));
+      } else {
+        startMusic(true);
+      }
+    }
+    document.addEventListener("WeixinJSBridgeReady", unlockWeChatAutoplay, false);
+
+    function onFirstGesture(e) {
+      if (e.target && e.target.closest && e.target.closest("#btn-music")) {
+        removeGestureListeners();
+        return;
+      }
+      if (!userManuallyStopped && bgmAudio.paused) startMusic(true);
+      removeGestureListeners();
+    }
+    function removeGestureListeners() {
+      document.removeEventListener("touchstart", onFirstGesture, true);
+      document.removeEventListener("pointerdown", onFirstGesture, true);
+      document.removeEventListener("click", onFirstGesture, true);
+    }
+    document.addEventListener("touchstart", onFirstGesture, true);
+    document.addEventListener("pointerdown", onFirstGesture, true);
+    document.addEventListener("click", onFirstGesture, true);
+
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden) {
+        if (isPlaying) {
+          pausedByHide = true;
+          stopMusic(false);
+        }
+      } else if (pausedByHide && !userManuallyStopped) {
+        pausedByHide = false;
+        startMusic(true);
+      }
+    });
+
+    document.getElementById("btn-firework").addEventListener("click", () => {
+      playSfx("sparkle", 0.36);
+      celebrate();
+    });
+
+    // ========= Stage 1 -> Stage 2 Envelope Opening =========
+    const envelopeBox = document.getElementById("envelope-box");
+    const envelopeStage = document.getElementById("envelope-stage");
+    const cardStage = document.getElementById("card-stage");
+    let opened = false;
+
+    function openEnvelope() {
+      if (opened) return;
+      opened = true;
+      playSfx("open", 0.4);
+      if (!userManuallyStopped) startMusic(true);
+      envelopeBox.classList.add("opening");
+      burst(window.innerWidth / 2, window.innerHeight * 0.42, 42);
+      setTimeout(() => {
+        envelopeStage.classList.add("hide");
+        cardStage.classList.add("show");
+        celebrate();
+        requestAnimationFrame(() => initScratchSurface(true));
+      }, 600);
+    }
+
+    envelopeBox.addEventListener("click", openEnvelope);
+    envelopeBox.addEventListener("keydown", e => {
+      if (e.key === "Enter" || e.key === " ") openEnvelope();
+    });
+    document.getElementById("btn-open").addEventListener("click", openEnvelope);
+
+    // ========= Stage 2: Twilight + Real Mic Blow-Out + Starlight Wish =========
+    const candleEls = Array.from(document.querySelectorAll(".candle-group"));
+    const flameWraps = Array.from(document.querySelectorAll(".flame-wrap"));
+    const btnTwilight = document.getElementById("btn-twilight");
+    const candlelightHalo = document.getElementById("candlelight-halo");
+    const btnMicBlow = document.getElementById("btn-mic-blow");
+    const btnBlow = document.getElementById("btn-blow");
+    const btnRelight = document.getElementById("btn-relight");
+    const cakeHint = document.getElementById("cake-hint");
+    const micStatusHint = document.getElementById("mic-status-hint");
+    const breathMeterWrap = document.getElementById("breath-meter-wrap");
+    const breathFill = document.getElementById("breath-fill");
+    const breathLabel = document.getElementById("breath-label");
+    const wishInput = document.getElementById("wish-input");
+
+    let blownState = [false, false, false];
+    let twilightManual = false;
+    let micStream = null;
+    let micAudioCtx = null;
+    let micRaf = null;
+    let micActive = false;
+    let bgmWasPlayingBeforeMic = false;
+    let blowCharge = 0;
+
+    function setTwilight(on) {
+      document.body.classList.toggle("twilight-active", on);
+      btnTwilight.textContent = on ? "☀️ 开灯" : "🌙 烛光";
+    }
+
+    btnTwilight.addEventListener("click", () => {
+      playSfx("pop", 0.22);
+      twilightManual = !document.body.classList.contains("twilight-active");
+      setTwilight(twilightManual);
+    });
+
+    function setFlameWind(tiltDeg, scaleVal) {
+      flameWraps.forEach((fw, i) => {
+        const offset = (i - 1) * 3;
+        fw.style.setProperty("--flame-tilt", `${tiltDeg + offset}deg`);
+        fw.style.setProperty("--flame-scale", `${scaleVal}`);
+      });
+    }
+
+    function stopMicMonitor(restoreBgm = true) {
+      micActive = false;
+      if (micRaf) {
+        cancelAnimationFrame(micRaf);
+        micRaf = null;
+      }
+      if (micStream) {
+        micStream.getTracks().forEach(track => {
+          try { track.stop(); } catch (e) {}
+        });
+        micStream = null;
+      }
+      if (micAudioCtx) {
+        try { micAudioCtx.close(); } catch (e) {}
+        micAudioCtx = null;
+      }
+      breathMeterWrap.classList.remove("active");
+      breathFill.style.width = "0%";
+      blowCharge = 0;
+      setFlameWind(0, 1);
+
+      if (!blownState.every(Boolean)) {
+        btnMicBlow.textContent = "🎙️ 开启吹气许愿";
+      }
+      if (restoreBgm && bgmWasPlayingBeforeMic && !userManuallyStopped) {
+        bgmWasPlayingBeforeMic = false;
+        startMusic(true);
+      }
+    }
+
+    function launchStarlightWish(text) {
+      const clean = (text || "").trim();
+      if (!clean) return;
+      const el = document.createElement("div");
+      el.className = "wish-starlight";
+      el.textContent = `✨ ${clean} ✨`;
+      document.body.appendChild(el);
+
+      const cx = window.innerWidth * 0.5;
+      const cy = window.innerHeight * 0.44;
+      [0, 260, 560, 920].forEach((delay, step) => {
+        setTimeout(() => {
+          burst(cx + (Math.random() - 0.5) * 90, cy - step * 34, 12);
+        }, delay);
+      });
+      setTimeout(() => {
+        if (el.parentNode) el.parentNode.removeChild(el);
+      }, 2800);
+    }
+
+    function syncCandles() {
+      const allOut = blownState.every(Boolean);
+      const remaining = blownState.filter(v => !v).length;
+      candleEls.forEach((el, i) => el.classList.toggle("blown", blownState[i]));
+      candlelightHalo.classList.toggle("lit", !allOut);
+
+      if (allOut) {
+        btnMicBlow.style.display = "none";
+        btnBlow.textContent = "愿望已许下 ✨";
+        btnBlow.disabled = true;
+        btnRelight.style.display = "inline-block";
+        wishInput.classList.add("faded");
+        wishInput.blur();
+      } else {
+        btnMicBlow.style.display = "inline-block";
+        btnMicBlow.textContent = micActive ? "🎙️ 正在聆听吹气…" : "🎙️ 开启吹气许愿";
+        btnBlow.textContent = "轻点吹灭";
+        btnBlow.disabled = false;
+        btnRelight.style.display = "none";
+        wishInput.classList.remove("faded");
+        cakeHint.textContent = remaining === 3
+          ? "可开启吹气模式对着手机吹灭，或直接轻点蜡烛许愿"
+          : `还剩 ${remaining} 根小蜡烛，继续吹灭或点熄它～`;
+      }
+    }
+
+    function completeAllCandles() {
+      const wishText = wishInput.value.trim();
+      stopMicMonitor(true);
+      twilightManual = false;
+      setTwilight(false);
+      syncCandles();
+      playSfx("blow", 0.42);
+      setTimeout(() => playSfx("sparkle", 0.36), 170);
+      celebrate();
+      if (wishText) {
+        launchStarlightWish(wishText);
+        cakeHint.textContent = "愿望已化作星光寄出啦，祝它早日实现 ✨";
+        wishInput.value = "";
+      } else {
+        cakeHint.textContent = "吹灭啦，愿你今夜好梦、心愿成真 ✨";
+      }
+      micStatusHint.textContent = "";
+      if (!userManuallyStopped) startMusic(true);
+    }
+
+    async function startMicBlowMode() {
+      if (micActive) {
+        stopMicMonitor(true);
+        return;
+      }
+      micStatusHint.textContent = "";
+      setTwilight(true);
+
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        micStatusHint.textContent = "当前浏览器不支持麦克风检测，轻点蜡烛或按「轻点吹灭」即可许愿 ✨";
+        return;
+      }
+
+      // Pause BGM briefly so speaker audio doesn't trigger the mic
+      bgmWasPlayingBeforeMic = isPlaying;
+      if (isPlaying) stopMusic(false);
+
+      try {
+        micStream = await navigator.mediaDevices.getUserMedia({
+          audio: { echoCancellation: true, noiseSuppression: false, autoGainControl: false }
+        });
+        const AC = window.AudioContext || window.webkitAudioContext;
+        micAudioCtx = new AC();
+        if (micAudioCtx.state === "suspended") await micAudioCtx.resume();
+
+        const source = micAudioCtx.createMediaStreamSource(micStream);
+        const analyser = micAudioCtx.createAnalyser();
+        analyser.fftSize = 512;
+        analyser.smoothingTimeConstant = 0.4;
+        source.connect(analyser);
+
+        const timeData = new Uint8Array(analyser.fftSize);
+        const freqData = new Uint8Array(analyser.frequencyBinCount);
+
+        micActive = true;
+        blowCharge = 0;
+        breathMeterWrap.classList.add("active");
+        btnMicBlow.textContent = "🎙️ 正在聆听吹气…";
+        breathLabel.textContent = "对着手机麦克风轻轻吹一口气…";
+
+        const listenLoop = () => {
+          if (!micActive) return;
+          analyser.getByteTimeDomainData(timeData);
+          analyser.getByteFrequencyData(freqData);
+
+          let sumSq = 0;
+          for (let i = 0; i < timeData.length; i++) {
+            const norm = (timeData[i] - 128) / 128;
+            sumSq += norm * norm;
+          }
+          const rms = Math.sqrt(sumSq / timeData.length);
+
+          // Low-frequency breath wind rumble energy (bins 1..14)
+          let lowSum = 0;
+          for (let i = 1; i <= 14; i++) lowSum += freqData[i];
+          const lowAvg = lowSum / 14;
+
+          const isBlowing = rms > 0.052 && lowAvg > 38;
+          if (isBlowing) {
+            const power = Math.min(1.8, (rms - 0.04) * 9.5 + (lowAvg - 35) / 110);
+            blowCharge = Math.min(100, blowCharge + 2.4 * power);
+            const tilt = -14 - Math.min(24, power * 15);
+            const scale = Math.max(0.62, 1 - blowCharge / 260);
+            setFlameWind(tilt, scale);
+            breathLabel.textContent = blowCharge > 65 ? "再吹一点点就灭啦…" : "检测到气流，继续轻轻吹…";
+          } else {
+            blowCharge = Math.max(0, blowCharge - 1.2);
+            setFlameWind(0, 1);
+            if (blowCharge < 8) breathLabel.textContent = "对着手机麦克风轻轻吹一口气…";
+          }
+
+          breathFill.style.width = `${Math.round(blowCharge)}%`;
+
+          if (blowCharge >= 100) {
+            blownState = [true, true, true];
+            completeAllCandles();
+            return;
+          }
+          micRaf = requestAnimationFrame(listenLoop);
+        };
+        micRaf = requestAnimationFrame(listenLoop);
+      } catch (err) {
+        stopMicMonitor(true);
+        micStatusHint.textContent = "未开启麦克风，轻点蜡烛或按「轻点吹灭」即可许愿 ✨";
+      }
+    }
+
+    btnMicBlow.addEventListener("click", () => {
+      playSfx("pop", 0.24);
+      startMicBlowMode();
+    });
+
+    candleEls.forEach((el, idx) => {
+      el.addEventListener("click", () => {
+        if (blownState[idx]) return;
+        blownState[idx] = true;
+        if (blownState.every(Boolean)) {
+          completeAllCandles();
+        } else {
+          syncCandles();
+          playSfx("pop", 0.3);
+        }
+      });
+    });
+
+    btnBlow.addEventListener("click", () => {
+      blownState = [true, true, true];
+      completeAllCandles();
+    });
+
+    wishInput.addEventListener("keydown", e => {
+      if (e.key === "Enter" && !blownState.every(Boolean)) {
+        e.preventDefault();
+        blownState = [true, true, true];
+        completeAllCandles();
+      }
+    });
+
+    btnRelight.addEventListener("click", () => {
+      playSfx("pop", 0.26);
+      blownState = [false, false, false];
+      micStatusHint.textContent = "";
+      syncCandles();
+    });
+
+    // ========= Rose-Gold Foil Scratch-Off Lucky Fortune Card =========
+    const fortuneScratchBox = document.getElementById("fortune-scratch-box");
+    const scratchCanvas = document.getElementById("scratch-canvas");
+    const scratchCtx = scratchCanvas.getContext("2d", { willReadFrequently: true });
+    const fortuneTag = document.getElementById("fortune-tag");
+    const fortuneDesc = document.getElementById("fortune-desc");
+    const fortuneProgress = document.getElementById("fortune-progress");
+    const fortuneDots = document.getElementById("fortune-dots");
+    const fortuneBonus = document.getElementById("fortune-bonus");
+    const btnFortuneAction = document.getElementById("btn-fortune-action");
+
+    const unlockedSet = new Set();
+    let fortuneIdx = Math.floor(Math.random() * FORTUNES.length);
+    let isFortuneRevealed = false;
+    let isScratching = false;
+    let lastScratchPt = null;
+    let bonusShown = false;
+
+    const dotEls = FORTUNES.map(() => {
+      const d = document.createElement("span");
+      d.className = "fortune-dot";
+      fortuneDots.appendChild(d);
+      return d;
+    });
+
+    function updateProgressUI() {
+      fortuneProgress.textContent = `已解锁 ${unlockedSet.size} / ${FORTUNES.length}`;
+      dotEls.forEach((d, i) => d.classList.toggle("unlocked", unlockedSet.has(i)));
+    }
+
+    function setCurrentFortuneText(idx) {
+      fortuneIdx = idx;
+      fortuneTag.textContent = FORTUNES[idx].tag;
+      fortuneDesc.textContent = FORTUNES[idx].desc;
+    }
+    setCurrentFortuneText(fortuneIdx);
+
+    function paintRoseGoldFoil(w, h) {
+      scratchCtx.globalCompositeOperation = "source-over";
+      const grad = scratchCtx.createLinearGradient(0, 0, w, h);
+      grad.addColorStop(0, "#e5c6bc");
+      grad.addColorStop(0.32, "#f2dfd6");
+      grad.addColorStop(0.65, "#d8aeb5");
+      grad.addColorStop(1, "#e8c8be");
+      scratchCtx.fillStyle = grad;
+      scratchCtx.fillRect(0, 0, w, h);
+
+      // Brushed diagonal metallic shimmer lines
+      scratchCtx.save();
+      scratchCtx.strokeStyle = "rgba(255, 252, 250, 0.28)";
+      scratchCtx.lineWidth = 1;
+      for (let x = -h; x < w + h; x += 12) {
+        scratchCtx.beginPath();
+        scratchCtx.moveTo(x, 0);
+        scratchCtx.lineTo(x + h * 0.5, h);
+        scratchCtx.stroke();
+      }
+      scratchCtx.restore();
+
+      // Inner hairline foil border
+      scratchCtx.strokeStyle = "rgba(182, 107, 125, 0.25)";
+      scratchCtx.lineWidth = 1.5;
+      scratchCtx.strokeRect(6, 6, Math.max(0, w - 12), Math.max(0, h - 12));
+
+      // Editorial prompt text
+      scratchCtx.fillStyle = "#6e4652";
+      scratchCtx.font = '600 13.5px "Songti SC", "STSong", "PingFang SC", Georgia, serif';
+      scratchCtx.textAlign = "center";
+      scratchCtx.textBaseline = "middle";
+      scratchCtx.fillText("✦ 轻刮金箔 · 揭晓新岁好运签 ✦", w / 2, h / 2);
+    }
+
+    function initScratchSurface(forceReset = false) {
+      if (!cardStage.classList.contains("show")) return;
+      const rect = fortuneScratchBox.getBoundingClientRect();
+      if (rect.width < 20 || rect.height < 20) return;
+
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const targetW = Math.round(rect.width * dpr);
+      const targetH = Math.round(rect.height * dpr);
+
+      if (!forceReset && scratchCanvas.width === targetW && scratchCanvas.height === targetH) {
+        return;
+      }
+
+      scratchCanvas.width = targetW;
+      scratchCanvas.height = targetH;
+      scratchCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      if (!isFortuneRevealed || forceReset) {
+        isFortuneRevealed = false;
+        scratchCanvas.classList.remove("cleared");
+        btnFortuneAction.textContent = "直接揭晓";
+        paintRoseGoldFoil(rect.width, rect.height);
+      }
+    }
+
+    if (typeof ResizeObserver !== "undefined") {
+      const ro = new ResizeObserver(() => {
+        if (cardStage.classList.contains("show") && !isFortuneRevealed) {
+          initScratchSurface(false);
+        }
+      });
+      ro.observe(fortuneScratchBox);
+    }
+
+    function revealFortune(silent = false) {
+      if (isFortuneRevealed) return;
+      isFortuneRevealed = true;
+      isScratching = false;
+      scratchCanvas.classList.add("cleared");
+      unlockedSet.add(fortuneIdx);
+      updateProgressUI();
+      btnFortuneAction.textContent = "再抽一张 ↻";
+
+      if (!silent) {
+        playSfx("chime", 0.34);
+        const rect = fortuneScratchBox.getBoundingClientRect();
+        burst(rect.left + rect.width / 2, rect.top + rect.height / 2, 22);
+      }
+
+      if (unlockedSet.size === FORTUNES.length && !bonusShown) {
+        bonusShown = true;
+        fortuneBonus.classList.add("show");
+        setTimeout(() => {
+          playSfx("open", 0.38);
+          celebrate();
+        }, 220);
+      }
+    }
+
+    function checkScratchClearRatio() {
+      const w = scratchCanvas.width;
+      const h = scratchCanvas.height;
+      if (w <= 0 || h <= 0) return;
+      const data = scratchCtx.getImageData(0, 0, w, h).data;
+      let cleared = 0;
+      let total = 0;
+      // Sample every 16th pixel for fast performance
+      for (let i = 3; i < data.length; i += 64) {
+        total++;
+        if (data[i] < 40) cleared++;
+      }
+      if (total > 0 && cleared / total >= 0.42) {
+        revealFortune(false);
+      }
+    }
+
+    function eraseAt(clientX, clientY) {
+      if (isFortuneRevealed) return;
+      const rect = scratchCanvas.getBoundingClientRect();
+      const x = clientX - rect.left;
+      const y = clientY - rect.top;
+
+      scratchCtx.save();
+      scratchCtx.globalCompositeOperation = "destination-out";
+      scratchCtx.lineCap = "round";
+      scratchCtx.lineJoin = "round";
+      scratchCtx.lineWidth = 34;
+
+      scratchCtx.beginPath();
+      if (lastScratchPt) {
+        scratchCtx.moveTo(lastScratchPt.x, lastScratchPt.y);
+      } else {
+        scratchCtx.moveTo(x - 0.1, y);
+      }
+      scratchCtx.lineTo(x, y);
+      scratchCtx.stroke();
+      scratchCtx.restore();
+
+      lastScratchPt = { x, y };
+
+      if (Math.random() < 0.35) {
+        starlightTap(clientX, clientY, 4);
+      }
+    }
+
+    scratchCanvas.addEventListener("pointerdown", e => {
+      if (isFortuneRevealed) return;
+      e.preventDefault();
+      isScratching = true;
+      lastScratchPt = null;
+      if (scratchCanvas.setPointerCapture) {
+        try { scratchCanvas.setPointerCapture(e.pointerId); } catch (err) {}
+      }
+      eraseAt(e.clientX, e.clientY);
+      playSfx("pop", 0.16);
+    });
+
+    scratchCanvas.addEventListener("pointermove", e => {
+      if (!isScratching || isFortuneRevealed) return;
+      eraseAt(e.clientX, e.clientY);
+    });
+
+    function endScratch() {
+      if (!isScratching) return;
+      isScratching = false;
+      lastScratchPt = null;
+      checkScratchClearRatio();
+    }
+    scratchCanvas.addEventListener("pointerup", endScratch);
+    scratchCanvas.addEventListener("pointercancel", endScratch);
+
+    function drawNextScratchFortune() {
+      const uncollected = [];
+      for (let i = 0; i < FORTUNES.length; i++) {
+        if (!unlockedSet.has(i)) uncollected.push(i);
+      }
+      let nextIdx;
+      if (uncollected.length > 0) {
+        nextIdx = uncollected[Math.floor(Math.random() * uncollected.length)];
+      } else {
+        const others = FORTUNES.map((_, i) => i).filter(i => i !== fortuneIdx);
+        nextIdx = others[Math.floor(Math.random() * others.length)];
+      }
+      playSfx("pop", 0.25);
+      setCurrentFortuneText(nextIdx);
+      isFortuneRevealed = false;
+      initScratchSurface(true);
+    }
+
+    btnFortuneAction.addEventListener("click", () => {
+      if (!isFortuneRevealed) revealFortune(false);
+      else drawNextScratchFortune();
+    });
+
+    // ========= Accept Wish Button =========
+    const btnAccept = document.getElementById("btn-accept");
+    const acceptReply = document.getElementById("accept-reply");
+    btnAccept.addEventListener("click", () => {
+      playSfx("open", 0.38);
+      btnAccept.textContent = "祝福已签收 💖";
+      acceptReply.textContent = "签收成功，愿你今岁欢愉自在，万事顺心 ✨";
+      celebrate();
+    });
+
+    // ========= Editorial Souvenir Fortune Card Generator (Save Image) =========
+    const saveModal = document.getElementById("save-modal");
+    const saveCardImg = document.getElementById("save-card-img");
+    const btnDownloadFortune = document.getElementById("btn-download-fortune");
+    const btnSaveFortune = document.getElementById("btn-save-fortune");
+    const btnCloseModal = document.getElementById("btn-close-modal");
+
+    function roundRectPath(c, x, y, w, h, r) {
+      c.beginPath();
+      c.moveTo(x + r, y);
+      c.arcTo(x + w, y, x + w, y + h, r);
+      c.arcTo(x + w, y + h, x, y + h, r);
+      c.arcTo(x, y + h, x, y, r);
+      c.arcTo(x, y, x + w, y, r);
+      c.closePath();
+    }
+
+    function drawWrappedText(c, text, cx, startY, maxWidth, lineHeight) {
+      let line = "";
+      let y = startY;
+      for (const ch of text) {
+        const test = line + ch;
+        if (c.measureText(test).width > maxWidth && line.length > 0) {
+          c.fillText(line, cx, y);
+          line = ch;
+          y += lineHeight;
+        } else {
+          line = test;
+        }
+      }
+      if (line) c.fillText(line, cx, y);
+      return y;
+    }
+
+    function generateFortuneSouvenirUrl() {
+      const f = FORTUNES[fortuneIdx];
+      const W = 750;
+      const H = 960;
+      const off = document.createElement("canvas");
+      off.width = W;
+      off.height = H;
+      const c = off.getContext("2d");
+
+      const bg = c.createLinearGradient(0, 0, W, H);
+      bg.addColorStop(0, "#faf4f5");
+      bg.addColorStop(0.55, "#f3e6e9");
+      bg.addColorStop(1, "#f9f2f4");
+      c.fillStyle = bg;
+      c.fillRect(0, 0, W, H);
+
+      const drawOrb = (ox, oy, or, color) => {
+        const g = c.createRadialGradient(ox, oy, 0, ox, oy, or);
+        g.addColorStop(0, color);
+        g.addColorStop(1, "rgba(255,255,255,0)");
+        c.fillStyle = g;
+        c.beginPath();
+        c.arc(ox, oy, or, 0, Math.PI * 2);
+        c.fill();
+      };
+      drawOrb(120, 120, 220, "rgba(232, 198, 208, 0.55)");
+      drawOrb(640, 840, 230, "rgba(234, 214, 206, 0.5)");
+
+      // Outer card surface
+      c.save();
+      c.shadowColor = "rgba(132, 82, 96, 0.13)";
+      c.shadowBlur = 34;
+      c.shadowOffsetY = 14;
+      roundRectPath(c, 54, 64, W - 108, H - 128, 30);
+      c.fillStyle = "rgba(255, 253, 253, 0.96)";
+      c.fill();
+      c.restore();
+
+      // Double rose-gold hairline frame
+      roundRectPath(c, 54, 64, W - 108, H - 128, 30);
+      c.strokeStyle = "rgba(196, 148, 158, 0.55)";
+      c.lineWidth = 2;
+      c.stroke();
+
+      roundRectPath(c, 74, 84, W - 148, H - 168, 22);
+      c.strokeStyle = "rgba(218, 180, 188, 0.55)";
+      c.lineWidth = 1.2;
+      c.stroke();
+
+      const fontSerif = '"Songti SC", "STSong", "Noto Serif SC", Georgia, serif';
+      const fontSans = '-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif';
+      c.textAlign = "center";
+      c.textBaseline = "middle";
+
+      // Top editorial pill
+      roundRectPath(c, W / 2 - 156, 134, 312, 42, 21);
+      c.fillStyle = "#fbf4f6";
+      c.fill();
+      c.strokeStyle = "rgba(196, 148, 158, 0.5)";
+      c.lineWidth = 1.2;
+      c.stroke();
+      c.fillStyle = "#9f5568";
+      c.font = `600 18px ${fontSerif}`;
+      c.fillText("BIRTHDAY FORTUNE · 新岁好运签", W / 2, 156);
+
+      c.fillStyle = "#7e646d";
+      c.font = `500 24px ${fontSerif}`;
+      c.fillText(`${CONFIG.friendName} 的新岁短签`, W / 2, 232);
+
+      // Rose-gold wax seal badge
+      const sealY = 348;
+      const sealGrad = c.createLinearGradient(W / 2 - 72, sealY - 72, W / 2 + 72, sealY + 72);
+      sealGrad.addColorStop(0, "#d8a8a1");
+      sealGrad.addColorStop(0.55, "#b66b7d");
+      sealGrad.addColorStop(1, "#9f5568");
+      c.save();
+      c.shadowColor = "rgba(159, 85, 104, 0.24)";
+      c.shadowBlur = 22;
+      c.shadowOffsetY = 8;
+      c.beginPath();
+      c.arc(W / 2, sealY, 72, 0, Math.PI * 2);
+      c.fillStyle = sealGrad;
+      c.fill();
+      c.restore();
+
+      c.beginPath();
+      c.arc(W / 2, sealY, 62, 0, Math.PI * 2);
+      c.strokeStyle = "rgba(255, 250, 248, 0.65)";
+      c.lineWidth = 1.5;
+      c.stroke();
+
+      c.fillStyle = "#fffdfd";
+      c.font = `700 33px ${fontSerif}`;
+      c.fillText(f.tag, W / 2, sealY + 2);
+
+      // Fortune copy
+      c.fillStyle = "#3e2a31";
+      c.font = `500 31px ${fontSans}`;
+      const lastY = drawWrappedText(c, f.desc, W / 2, 494, 500, 54);
+
+      const divY = Math.max(lastY + 62, 650);
+      c.strokeStyle = "rgba(196, 148, 158, 0.48)";
+      c.lineWidth = 1.4;
+      c.beginPath();
+      c.moveTo(155, divY);
+      c.lineTo(W / 2 - 22, divY);
+      c.moveTo(W / 2 + 22, divY);
+      c.lineTo(W - 155, divY);
+      c.stroke();
+      c.fillStyle = "#c99c8e";
+      c.beginPath();
+      c.arc(W / 2, divY, 4.5, 0, Math.PI * 2);
+      c.fill();
+
+      const statusText = unlockedSet.size === FORTUNES.length
+        ? "✦ 已集齐 6/6 好运全满格 ✦"
+        : `好运解锁进度 · ${unlockedSet.size} / ${FORTUNES.length}`;
+      c.fillStyle = "#9f5568";
+      c.font = `600 21px ${fontSerif}`;
+      c.fillText(statusText, W / 2, divY + 52);
+
+      c.fillStyle = "#7e646d";
+      c.font = `500 21px ${fontSerif}`;
+      c.fillText(`祝 ${CONFIG.friendName} 生日快乐，岁岁欢愉从容`, W / 2, divY + 102);
+
+      const nowDate = new Date();
+      const dateStr = `${nowDate.getFullYear()}.${String(nowDate.getMonth() + 1).padStart(2, "0")}.${String(nowDate.getDate()).padStart(2, "0")} · HAPPY BIRTHDAY`;
+      c.fillStyle = "#a78d96";
+      c.font = `500 17px ${fontSans}`;
+      c.fillText(dateStr, W / 2, H - 118);
+
+      return off.toDataURL("image/png");
+    }
+
+    function openSaveModal() {
+      if (!isFortuneRevealed) revealFortune(true);
+      playSfx("chime", 0.3);
+      const dataUrl = generateFortuneSouvenirUrl();
+      saveCardImg.src = dataUrl;
+      btnDownloadFortune.href = dataUrl;
+      btnDownloadFortune.download = `新岁好运签-${FORTUNES[fortuneIdx].tag}.png`;
+      saveModal.classList.add("open");
+    }
+
+    function closeSaveModal() {
+      playSfx("pop", 0.2);
+      saveModal.classList.remove("open");
+    }
+
+    btnSaveFortune.addEventListener("click", openSaveModal);
+    btnCloseModal.addEventListener("click", closeSaveModal);
+    saveModal.addEventListener("click", e => {
+      if (e.target === saveModal) closeSaveModal();
+    });
+
+    // ========= Tap Blank Screen Area -> Soft Starlight Sparkles =========
+    document.addEventListener("click", e => {
+      if (e.target && e.target.closest && e.target.closest('button, a, input, [role="button"], .candle-group, .save-modal-sheet, #scratch-canvas')) {
+        return;
+      }
+      starlightTap(e.clientX, e.clientY, 11);
+      playSfx("pop", 0.16);
+    });
+  </script>
+</body>
+</html>
