@@ -2185,6 +2185,7 @@
     let twilightManual = false;
     let micStream = null;
     let micAudioCtx = null;
+    let micSilentGain = null;
     let micRaf = null;
     let micActive = false;
     let bgmWasPlayingBeforeMic = false;
@@ -2213,6 +2214,10 @@
     function stopMicMonitor(restoreBgm = true) {
       micActive = false;
       if (micRaf) { cancelAnimationFrame(micRaf); micRaf = null; }
+      if (micSilentGain) {
+        try { micSilentGain.disconnect(); } catch (e) {}
+        micSilentGain = null;
+      }
       if (micStream) {
         micStream.getTracks().forEach(track => { try { track.stop(); } catch (e) {} });
         micStream = null;
@@ -2338,28 +2343,59 @@
       bgmWasPlayingBeforeMic = isPlaying;
       if (isPlaying) stopMusic(false);
 
+      // Synchronously create and resume AudioContext inside user gesture (critical for iOS Safari / WeChat WKWebView)
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) {
+        micStatusHint.textContent = "当前浏览器不支持音频分析，轻点蜡烛或按「轻点吹灭」即可许愿 ✨";
+        return;
+      }
       try {
-        micStream = await navigator.mediaDevices.getUserMedia({
-          audio: { echoCancellation: true, noiseSuppression: false, autoGainControl: false }
-        });
-        const AC = window.AudioContext || window.webkitAudioContext;
         micAudioCtx = new AC();
-        if (micAudioCtx.state === "suspended") await micAudioCtx.resume();
+        if (micAudioCtx.state === "suspended") {
+          micAudioCtx.resume().catch(() => {});
+        }
+      } catch (e) {
+        stopMicMonitor(true);
+        micStatusHint.textContent = "未能初始化音频，轻点蜡烛或按「轻点吹灭」即可许愿 ✨";
+        return;
+      }
+
+      try {
+        try {
+          micStream = await navigator.mediaDevices.getUserMedia({
+            audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: true }
+          });
+        } catch (constraintErr) {
+          micStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        }
+
+        if (micAudioCtx && micAudioCtx.state === "suspended") {
+          await micAudioCtx.resume();
+        }
 
         const source = micAudioCtx.createMediaStreamSource(micStream);
         const analyser = micAudioCtx.createAnalyser();
         analyser.fftSize = 512;
-        analyser.smoothingTimeConstant = 0.4;
+        analyser.smoothingTimeConstant = 0.35;
+
+        // Connect through a zero-gain node to destination so iOS WebKit actively pulls mic frames
+        micSilentGain = micAudioCtx.createGain();
+        micSilentGain.gain.value = 0;
         source.connect(analyser);
+        analyser.connect(micSilentGain);
+        micSilentGain.connect(micAudioCtx.destination);
 
         const timeData = new Uint8Array(analyser.fftSize);
         const freqData = new Uint8Array(analyser.frequencyBinCount);
 
         micActive = true;
         blowCharge = 0;
+        let frameCount = 0;
+        let baseRmsSum = 0;
+        let baseRms = 0.01;
         breathMeterWrap.classList.add("active");
         btnMicBlow.textContent = "🎙️ 正在聆听吹气…";
-        breathLabel.textContent = "对着手机麦克风轻轻吹一口气…";
+        breathLabel.textContent = "对着手机底部麦克风轻轻吹一口气…";
 
         const listenLoop = () => {
           if (!micActive) return;
@@ -2373,22 +2409,32 @@
           }
           const rms = Math.sqrt(sumSq / timeData.length);
 
-          let lowSum = 0;
-          for (let i = 1; i <= 14; i++) lowSum += freqData[i];
-          const lowAvg = lowSum / 14;
+          let freqSum = 0;
+          for (let i = 1; i <= 40; i++) freqSum += freqData[i];
+          const freqAvg = freqSum / 40;
 
-          const isBlowing = rms > 0.052 && lowAvg > 38;
+          frameCount += 1;
+          if (frameCount <= 15) {
+            baseRmsSum += rms;
+            baseRms = Math.min(0.03, baseRmsSum / frameCount);
+          }
+
+          const rmsThreshold = Math.max(0.018, baseRms * 1.9 + 0.008);
+          const isBlowing = rms > rmsThreshold || freqAvg > 22;
+
           if (isBlowing) {
-            const power = Math.min(1.8, (rms - 0.04) * 9.5 + (lowAvg - 35) / 110);
-            blowCharge = Math.min(100, blowCharge + 2.4 * power);
-            const tilt = -14 - Math.min(24, power * 15);
-            const scale = Math.max(0.62, 1 - blowCharge / 260);
+            const rmsPower = Math.max(0, (rms - rmsThreshold) * 18);
+            const freqPower = Math.max(0, (freqAvg - 18) / 34);
+            const power = Math.min(2.0, 0.55 + Math.max(rmsPower, freqPower));
+            blowCharge = Math.min(100, blowCharge + 3.2 * power);
+            const tilt = -12 - Math.min(26, power * 13);
+            const scale = Math.max(0.62, 1 - blowCharge / 250);
             setFlameWind(tilt, scale);
-            breathLabel.textContent = blowCharge > 65 ? "再吹一点点就灭啦…" : "检测到气流，继续轻轻吹…";
+            breathLabel.textContent = blowCharge > 60 ? "再吹一点点就灭啦…" : "检测到气流，继续轻轻吹…";
           } else {
-            blowCharge = Math.max(0, blowCharge - 1.2);
+            blowCharge = Math.max(0, blowCharge - 0.85);
             setFlameWind(0, 1);
-            if (blowCharge < 8) breathLabel.textContent = "对着手机麦克风轻轻吹一口气…";
+            if (blowCharge < 8) breathLabel.textContent = "对着手机底部麦克风轻轻吹一口气…";
           }
 
           breathFill.style.width = `${Math.round(blowCharge)}%`;
